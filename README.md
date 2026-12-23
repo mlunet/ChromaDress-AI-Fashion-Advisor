@@ -1,70 +1,36 @@
-# ChromaDress
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-**ChromaDress** is an advanced full-stack platform designed for the fashion industry. By leveraging Artificial Intelligence, the system analyzes garments to provide intelligent suggestions, semantic tagging, and smart wardrobe management.
+## Getting Started
 
----
+First, run the development server:
 
-## Project Overview
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-This project is built as a **monorepo**, featuring three main services that interact seamlessly:
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-1. **Angular Frontend**: A modern, responsive user interface for managing your digital wardrobe.
-2. **Spring Boot Backend**: The core engine handling business logic, JWT authentication, and data persistence.
-3. **Python AI Service**: A microservice dedicated to deep-learning image analysis using models like CLIP and PyTorch.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
----
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Installation and Setup
+## Learn More
 
-### Prerequisites
-* **Docker** and **Docker Compose** installed.
-* (Optional) Java 21+, Node.js 24+, Python 3.14+ for local development without containers.
+To learn more about Next.js, take a look at the following resources:
 
-### Quick Start (Docker)
-The fastest way to spin up the entire ecosystem is using Docker Compose:
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-1. **Clone the repository**:
-  ```bash
-  git clone https://github.com/mlunet/ChromaDress-AI-Fashion-Advisor.git ChromaDress
-  cd ChromaDress
-  ```
-2. **Setup Environment Variables**:
-Create a `.env` file in the root directory, adding your `DB_USER`, `DB_PASSWORD` and `JWT_SECRET` key:
-  ```plaintext
-  DB_USER=your_username
-  DB_PASSWORD=your_password
-  JWT_SECRET=your_secret_key
-  ```
-  *Note: The JWT_SECRET must be at least 256 bits (32 characters) for HS256 algorithms. You can use this [JWT Key Generator](https://github.com/mlunet/jwt-key-generator) utility to create a cryptographically secure key.*
-  
-3. **Run the application**:
-  ```bash
-  docker compose up --build
-  ```
-The services will be available at:
-* **Frontend:** `http://localhost:80` (Auto-redirects to `/it/` or `/en-US/`)
-* **Backend API:** `http://localhost:8080`
-* **Python AI Service:** `http://localhost:5000`
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
----
+## Deploy on Vercel
 
-## Development Configuration
-If you prefer to run services individually for debugging:
-* **Backend:** Copy `java/ChromaDress/src/main/resources/application.properties.example` to `application.properties` and fill in your local DB credentials.
-* **AI Service:** Create a Python virtual environment and install dependencies:
-  ```bash
-  cd python
-  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-  pip install -r requirements.txt
-  ```
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
----
-
-## Internationalization (i18n)
-The Angular frontend supports **English** (source) and **Italian**.
-* **Language Switcher:** Integrated in the Navbar for real-time switching.
-* **Local Development:**
-  - English: `ng serve`
-  - Italian: `ng serve --configuration=it`
-* **Docker/Production:** The system builds separate bundles for each locale. Nginx is configured to handle routing and deep-linking for each language subpath.
-* **Translations:** Managed via XLIFF files in `src/locale/`. 
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
