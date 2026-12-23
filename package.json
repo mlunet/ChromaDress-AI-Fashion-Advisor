@@ -6,8 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
     "lint": "biome check",
-    "format": "biome format --write"
+    "fix": "biome check --write",
+    "check": "pnpm lint && pnpm typecheck",
+    "verify": "pnpm check && pnpm build"
   },
   "dependencies": {
     "next": "16.5.2",
