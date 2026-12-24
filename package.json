@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check",
     "fix": "biome check --write",
-    "check": "pnpm lint && pnpm typecheck",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
     "verify": "pnpm check && pnpm build",
-    "test": "vitest"
+    "test": "vitest --run"
   },
   "dependencies": {
     "culori": "^4.0.2",
