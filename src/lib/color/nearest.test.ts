@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findNearestColor } from "./nearest";
+import { findNearestColor } from "@/lib/color/nearest";
 
 const palette = [
   { name: "red", hex: "#ff0000" },
