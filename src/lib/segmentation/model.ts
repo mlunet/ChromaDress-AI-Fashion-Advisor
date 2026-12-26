@@ -12,7 +12,12 @@ async function loadOrt() {
 
 export async function runModel(input: Float32Array): Promise<Float32Array> {
   const ort = await loadOrt();
-  session ??= ort.InferenceSession.create("/models/u2netp.onnx");
+  session ??= ort.InferenceSession.create("/models/u2netp.onnx").catch(
+    (error) => {
+      session = undefined;
+      throw error;
+    },
+  );
   const model = await session;
 
   const shape = [1, 3, MODEL_SIZE, MODEL_SIZE];

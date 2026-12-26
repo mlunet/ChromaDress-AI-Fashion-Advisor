@@ -19,6 +19,7 @@ function Swatch({ hex, label }: { hex: string; label: string }) {
 export default function AnalyzeForm() {
   const [result, setResult] = useState<AnalyzedPixels | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -27,6 +28,7 @@ export default function AnalyzeForm() {
 
     setResult(null);
     setError(null);
+    setIsLoading(true);
 
     try {
       const analysis = await analyzeGarment(file);
@@ -34,12 +36,20 @@ export default function AnalyzeForm() {
     } catch (err: unknown) {
       console.error(err);
       setError("Error during image analysis");
+    } finally {
+      setIsLoading(false);
     }
   }
 
   return (
     <div>
-      <input type="file" accept="image/*" onChange={handleChange} />
+      <input
+        type="file"
+        accept="image/*"
+        onChange={handleChange}
+        disabled={isLoading}
+      />
+      {isLoading && <p>Analyzing image, please wait...</p>}
       {error && <p role="alert">{error}</p>}
       {result && (
         <div className="mt-4 space-y-4">

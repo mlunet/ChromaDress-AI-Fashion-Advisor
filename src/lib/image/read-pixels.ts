@@ -1,21 +1,15 @@
-import { fitWithin } from "@/lib/image/fit";
-
-export async function readPixels(
-  file: Blob,
-  maxSide = 512,
-): Promise<ImageData> {
+export async function readPixels(file: Blob, size: number): Promise<ImageData> {
   const bitmap = await createImageBitmap(file);
-  const fitImage = fitWithin(bitmap.width, bitmap.height, maxSide);
 
   const canvas = document.createElement("canvas");
-  canvas.width = fitImage.width;
-  canvas.height = fitImage.height;
+  canvas.width = size;
+  canvas.height = size;
 
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas 2D context not available");
-  ctx.drawImage(bitmap, 0, 0, fitImage.width, fitImage.height);
+  ctx.drawImage(bitmap, 0, 0, size, size);
 
   bitmap.close();
 
-  return ctx.getImageData(0, 0, fitImage.width, fitImage.height);
+  return ctx.getImageData(0, 0, size, size);
 }
