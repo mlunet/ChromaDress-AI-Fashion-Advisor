@@ -8,6 +8,9 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      NEON_AUTH_BASE_URL: "https://example.com"
+      NEON_AUTH_COOKIE_SECRET: "ci-dummy-secret-not-used-in-production"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
