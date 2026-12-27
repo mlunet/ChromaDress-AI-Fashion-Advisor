@@ -6,6 +6,7 @@ function buildForm(overrides: Record<string, string | File> = {}) {
   const fields = {
     image: new File(["x"], "item.jpg", { type: "image/jpeg" }),
     detectedHex: "#a1b2c3",
+    wadaName: "Hermosa Pink",
     category: "top",
     ...overrides,
   };
@@ -26,6 +27,7 @@ describe("parseNewItem", () => {
   it.each([
     ["unknown category", { category: "hat" }],
     ["invalid color", { detectedHex: "red" }],
+    ["unknown Wada color", { wadaName: "Not a color" }],
     [
       "wrong file type",
       { image: new File(["x"], "a.png", { type: "image/png" }) },

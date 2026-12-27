@@ -79,7 +79,11 @@ export function AnalyzeForm() {
           <Swatch hex={result.color.hex} label={`Wada: ${result.color.name}`} />
 
           {file && (
-            <SaveItemForm file={file} detectedHex={result.dominantHex} />
+            <SaveItemForm
+              file={file}
+              detectedHex={result.dominantHex}
+              wadaName={result.color.name}
+            />
           )}
 
           <ul className="space-y-3">

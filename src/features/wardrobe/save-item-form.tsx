@@ -16,9 +16,9 @@ const CATEGORY_LABELS: Record<Category, string> = {
   shoes: "Shoes",
 };
 
-type Props = { file: File; detectedHex: string };
+type Props = { file: File; detectedHex: string; wadaName: string };
 
-export function SaveItemForm({ file, detectedHex }: Props) {
+export function SaveItemForm({ file, detectedHex, wadaName }: Props) {
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -26,6 +26,7 @@ export function SaveItemForm({ file, detectedHex }: Props) {
     try {
       formData.set("image", await resizeImage(file));
       formData.set("detectedHex", detectedHex);
+      formData.set("wadaName", wadaName);
 
       return await saveItem(formData);
     } catch (error) {

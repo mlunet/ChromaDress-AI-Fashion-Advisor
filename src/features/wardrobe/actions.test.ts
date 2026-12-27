@@ -21,11 +21,13 @@ vi.mock("@/lib/db", () => {
   };
 });
 vi.mock("@/features/wardrobe/queries", () => ({ getItem: vi.fn() }));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 function buildForm(category = "top") {
   const form = new FormData();
   form.set("image", new File(["x"], "item.jpg", { type: "image/jpeg" }));
   form.set("detectedHex", "#a1b2c3");
+  form.set("wadaName", "Hermosa Pink");
   form.set("category", category);
   return form;
 }
@@ -50,7 +52,7 @@ describe("saveItem", () => {
       itemId: item.id,
       position: 0,
       detectedHex: "#a1b2c3",
-      wadaName: expect.any(String),
+      wadaName: "Hermosa Pink",
     });
   });
 
