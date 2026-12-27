@@ -55,7 +55,9 @@ export function AnalyzeForm() {
         ].map(({ label, capture }) => (
           <label
             key={label}
-            className="cursor-pointer rounded-md border border-neutral-400 px-4 py-2 focus-within:outline-2"
+            className={`cursor-pointer rounded-md border border-neutral-400 px-4 py-2 focus-within:outline-2 ${
+              capture ? "hidden pointer-coarse:block" : ""
+            }`}
           >
             {label}
             <input
