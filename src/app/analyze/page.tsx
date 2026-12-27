@@ -1,4 +1,4 @@
-import AnalyzeForm from "@/features/analysis/analyze-form";
+import { AnalyzeForm } from "@/features/analysis/analyze-form";
 
 export default function AnalyzePage() {
   return (
