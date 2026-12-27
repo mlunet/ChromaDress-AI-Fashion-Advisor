@@ -34,3 +34,9 @@ export async function signIn(
 
   redirect("/");
 }
+
+export async function signOut() {
+  await auth.signOut();
+
+  redirect("/sign-in");
+}
