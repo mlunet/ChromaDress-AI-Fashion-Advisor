@@ -15,27 +15,34 @@ export function findNearestColor<T extends PaletteColor>(
     throw new Error("Empty palette");
   }
 
+  return findNearestColors(hex, palette, 1)[0];
+}
+
+export function findNearestColors<T extends PaletteColor>(
+  hex: string,
+  palette: T[],
+  count: number,
+): T[] {
   const target = parse(hex);
 
   if (!target) {
     throw new Error(`Invalid input color: ${hex}`);
   }
 
-  let nearestColor = palette[0];
-  let minDistance = Infinity;
+  return palette
+    .map((color) => {
+      const candidate = parse(color.hex);
 
-  for (const color of palette) {
-    const candidate = parse(color.hex);
+      if (!candidate) {
+        throw new Error(`Invalid color in palette: ${color.hex}`);
+      }
 
-    if (!candidate) throw new Error(`Invalid color in palette: ${color.hex}`);
-
-    const currentDistance = distance(target, candidate);
-
-    if (currentDistance < minDistance) {
-      minDistance = currentDistance;
-      nearestColor = color;
-    }
-  }
-
-  return nearestColor;
+      return {
+        color,
+        distance: distance(target, candidate),
+      };
+    })
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, count)
+    .map(({ color }) => color);
 }

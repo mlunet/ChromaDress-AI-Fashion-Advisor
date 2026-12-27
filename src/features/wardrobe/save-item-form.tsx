@@ -16,9 +16,19 @@ const CATEGORY_LABELS: Record<Category, string> = {
   shoes: "Shoes",
 };
 
-type Props = { file: File; detectedHex: string };
+type Props = {
+  file: File;
+  detectedHex: string;
+  wadaName: string;
+  onLockChange: (locked: boolean) => void;
+};
 
-export function SaveItemForm({ file, detectedHex }: Props) {
+export function SaveItemForm({
+  file,
+  detectedHex,
+  wadaName,
+  onLockChange,
+}: Props) {
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -26,10 +36,15 @@ export function SaveItemForm({ file, detectedHex }: Props) {
     try {
       formData.set("image", await resizeImage(file));
       formData.set("detectedHex", detectedHex);
+      formData.set("wadaName", wadaName);
 
-      return await saveItem(formData);
+      const result = await saveItem(formData);
+      if (!result.success) onLockChange(false);
+
+      return result;
     } catch (error) {
       console.error(error);
+      onLockChange(false);
       return { success: false, error: "Unable to save item" };
     }
   }
@@ -37,7 +52,11 @@ export function SaveItemForm({ file, detectedHex }: Props) {
   const [state, formAction, isPending] = useActionState(save, null);
 
   return (
-    <form action={formAction} className="flex max-w-sm flex-col gap-3">
+    <form
+      action={formAction}
+      onSubmit={() => onLockChange(true)}
+      className="flex max-w-sm flex-col gap-3"
+    >
       <label className="flex flex-col gap-1 text-sm">
         Category
         <select

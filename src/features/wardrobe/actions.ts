@@ -7,8 +7,6 @@ import { z } from "zod";
 import { parseNewItem } from "@/features/wardrobe/new-items";
 import { getItem } from "@/features/wardrobe/queries";
 import { requireUser } from "@/lib/auth/require-user";
-import colors from "@/lib/color/colors.json";
-import { findNearestColor } from "@/lib/color/nearest";
 import { db } from "@/lib/db";
 import { itemColors, items } from "@/lib/db/schema";
 import { deleteImage, uploadImage } from "@/lib/storage";
@@ -22,14 +20,12 @@ export async function saveItem(formData: FormData) {
     return { success: false, error: "Invalid input" };
   }
 
-  const { image, detectedHex, category } = parsed.data;
+  const { image, detectedHex, wadaName, category } = parsed.data;
 
   const id = randomUUID();
   const key = buildImageKey(user.id, id);
 
   const bytes = new Uint8Array(await image.arrayBuffer());
-
-  const nearestColor = findNearestColor(detectedHex, colors);
 
   try {
     await uploadImage(key, bytes, image.type);
@@ -46,13 +42,12 @@ export async function saveItem(formData: FormData) {
         itemId: id,
         position: 0,
         detectedHex,
-        wadaName: nearestColor.name,
+        wadaName,
       });
     });
-
-    return { success: true };
   } catch (error) {
     console.error("Failed to save item", error);
+
     try {
       await deleteImage(key);
     } catch (cleanupError) {
@@ -64,6 +59,9 @@ export async function saveItem(formData: FormData) {
       error: "Unable to save item",
     };
   }
+
+  revalidatePath("/wardrobe");
+  return { success: true };
 }
 
 export async function deleteItem(itemId: string) {
