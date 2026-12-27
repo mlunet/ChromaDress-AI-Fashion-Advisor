@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DeleteItemButton } from "@/features/wardrobe/delete-item-button";
 import { getItems } from "@/features/wardrobe/queries";
 import colors from "@/lib/color/colors.json";
 
@@ -21,7 +22,7 @@ export async function WardrobeGrid() {
 
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item.id} className="space-y-2">
           <Image
             src={`/api/images/${item.id}`}
@@ -29,6 +30,7 @@ export async function WardrobeGrid() {
             width={400}
             height={400}
             unoptimized
+            loading={index < 4 ? "eager" : "lazy"}
             className="aspect-square w-full rounded-md object-cover"
           />
           <p className="text-sm capitalize">{item.category}</p>
@@ -41,6 +43,7 @@ export async function WardrobeGrid() {
               <span>{color.wadaName}</span>
             </div>
           ))}
+          <DeleteItemButton itemId={item.id} />
         </li>
       ))}
     </ul>

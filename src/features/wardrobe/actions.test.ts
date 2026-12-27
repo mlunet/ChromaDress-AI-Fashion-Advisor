@@ -20,6 +20,7 @@ vi.mock("@/lib/db", () => {
     db: { transaction: (run: (t: typeof tx) => unknown) => run(tx) },
   };
 });
+vi.mock("@/features/wardrobe/queries", () => ({ getItem: vi.fn() }));
 
 function buildForm(category = "top") {
   const form = new FormData();
