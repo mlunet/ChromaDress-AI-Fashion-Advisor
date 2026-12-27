@@ -16,7 +16,7 @@ function Swatch({ hex, label }: { hex: string; label: string }) {
   );
 }
 
-export default function AnalyzeForm() {
+export function AnalyzeForm() {
   const [result, setResult] = useState<AnalyzedPixels | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);

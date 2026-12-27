@@ -1,4 +1,4 @@
-import { SignInForm } from "@/features/auth/SignInForm";
+import { SignInForm } from "@/features/auth/sign-in-form";
 
 export default function SignIn() {
   return (
