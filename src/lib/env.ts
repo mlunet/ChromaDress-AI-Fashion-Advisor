@@ -5,6 +5,9 @@ const envSchema = z.object({
     protocol: /^https$/,
   }),
   NEON_AUTH_COOKIE_SECRET: z.string().min(32),
+  DATABASE_URL: z.url({
+    protocol: /^postgres(ql)?$/,
+  }),
 });
 
 const result = envSchema.safeParse(process.env);

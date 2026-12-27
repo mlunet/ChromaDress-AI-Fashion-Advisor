@@ -11,6 +11,7 @@ jobs:
     env:
       NEON_AUTH_BASE_URL: "https://example.com"
       NEON_AUTH_COOKIE_SECRET: "ci-dummy-secret-not-used-in-production"
+      DATABASE_URL: "postgresql://dummy_user:dummy_password@ep-example-123456.eu-central-1.aws.neon.tech/dummy_db?sslmode=require"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
