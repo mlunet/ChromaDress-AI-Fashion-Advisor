@@ -2,6 +2,7 @@ import "server-only";
 import { attachDatabasePool } from "@vercel/functions";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import * as schema from "@/lib/db/schema";
 import { env } from "@/lib/env";
 
 const pool = new Pool({
@@ -10,4 +11,4 @@ const pool = new Pool({
 
 attachDatabasePool(pool);
 
-export const db = drizzle({ client: pool });
+export const db = drizzle({ client: pool, schema });

@@ -1,3 +1,4 @@
+import { relations } from "drizzle-orm";
 import {
   index,
   integer,
@@ -53,3 +54,14 @@ export const itemColors = pgTable(
     ),
   ],
 );
+
+export const itemsRelations = relations(items, ({ many }) => ({
+  colors: many(itemColors),
+}));
+
+export const itemColorsRelations = relations(itemColors, ({ one }) => ({
+  item: one(items, {
+    fields: [itemColors.itemId],
+    references: [items.id],
+  }),
+}));
