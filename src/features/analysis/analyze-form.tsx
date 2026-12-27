@@ -6,10 +6,10 @@ import type {
   AnalyzedPixels,
   WadaColor,
 } from "@/features/analysis/analyze-pixels";
+import { ColorPicker } from "@/features/analysis/color-picker";
 import { SaveItemForm } from "@/features/wardrobe/save-item-form";
 import colors from "@/lib/color/colors.json";
 import { getPalettes } from "@/lib/color/combinations";
-import { findNearestColors } from "@/lib/color/nearest";
 
 function Swatch({ hex, label }: { hex: string; label: string }) {
   return (
@@ -29,6 +29,7 @@ export function AnalyzeForm() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [pickedColor, setPickedColor] = useState<WadaColor | null>(null);
+  const [isLocked, setIsLocked] = useState(false);
 
   const selectedColor = pickedColor ?? result?.color;
   const palettes = selectedColor ? getPalettes(selectedColor, colors) : [];
@@ -45,6 +46,7 @@ export function AnalyzeForm() {
     setError(null);
     setIsLoading(true);
     setPickedColor(null);
+    setIsLocked(false);
 
     try {
       const analysis = await analyzeGarment(selected);
@@ -89,30 +91,28 @@ export function AnalyzeForm() {
           <Swatch hex={result.dominantHex} label="Detected Color" />
 
           {selectedColor && (
-            <Swatch
-              hex={selectedColor.hex}
-              label={`Wada: ${selectedColor.name}`}
-            />
-          )}
+            <>
+              <Swatch
+                hex={selectedColor.hex}
+                label={`Wada: ${selectedColor.name}`}
+              />
 
-          <div className="flex flex-wrap gap-2">
-            {findNearestColors(result.dominantHex, colors, 8).map((color) => (
-              <button
-                key={color.name}
-                type="button"
-                onClick={() => setPickedColor(color)}
-              >
-                <Swatch hex={color.hex} label={color.name} />
-              </button>
-            ))}
-          </div>
+              <ColorPicker
+                dominantHex={result.dominantHex}
+                selected={selectedColor}
+                onSelect={setPickedColor}
+                disabled={isLocked}
+              />
 
-          {file && selectedColor && (
-            <SaveItemForm
-              file={file}
-              detectedHex={result.dominantHex}
-              wadaName={selectedColor.name}
-            />
+              {file && (
+                <SaveItemForm
+                  file={file}
+                  detectedHex={result.dominantHex}
+                  wadaName={selectedColor.name}
+                  onLockChange={setIsLocked}
+                />
+              )}
+            </>
           )}
 
           <ul className="space-y-3">
