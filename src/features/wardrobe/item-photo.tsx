@@ -15,7 +15,7 @@ export function ItemPhoto({ id, alt, eager = false }: Props) {
       height={400}
       unoptimized
       loading={eager ? "eager" : "lazy"}
-      className="aspect-square w-full rounded-md object-cover"
+      className="aspect-square w-full rounded-[0.875rem] bg-surface object-cover"
     />
   );
 }
