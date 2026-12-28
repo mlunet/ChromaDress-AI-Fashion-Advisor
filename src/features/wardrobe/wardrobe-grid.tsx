@@ -13,12 +13,31 @@ export async function WardrobeGrid() {
 
   if (items.length === 0) {
     return (
-      <p>
-        Your wardrobe is empty.{" "}
-        <Link href="/analyze" className="underline">
-          Add your first item
+      <div className="flex flex-col items-center gap-3 px-4 py-16 text-center">
+        <span className="flex size-24 items-center justify-center rounded-full bg-surface">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-11"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M14 6a2 2 0 1 0-4 0c0 1.7.7 3 2 4l8 4.4a2 2 0 0 1 1 1.8v.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.8a2 2 0 0 1 1-1.8l8-4.4" />
+          </svg>
+        </span>
+        <h2 className="mt-2 text-[1.1875rem] font-extrabold">
+          Your wardrobe is empty
+        </h2>
+        <p className="mb-3 text-sm text-muted">
+          Photograph a garment to find its color and see what goes with it.
+        </p>
+        <Link href="/analyze" className="button-primary">
+          Add your first garment
         </Link>
-      </p>
+      </div>
     );
   }
 
