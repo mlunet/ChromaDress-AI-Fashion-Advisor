@@ -6,6 +6,7 @@ import {
   getActiveSection,
   type Section,
 } from "@/features/navigation/active-section";
+import { SECTION_TRANSITIONS } from "@/features/navigation/section-transition";
 
 const LINKS = [
   {
@@ -26,6 +27,7 @@ export function BottomBarLinks({ active }: { active: Section | null }) {
   return (
     <nav
       aria-label="Main"
+      style={{ viewTransitionName: "bottom-bar" }}
       className="sticky bottom-0 h-(--bottom-bar-height) border-t border-foreground/15 bg-background"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 px-4 py-2">
@@ -36,6 +38,7 @@ export function BottomBarLinks({ active }: { active: Section | null }) {
             <Link
               key={section}
               href={href}
+              transitionTypes={[SECTION_TRANSITIONS[href]]}
               aria-current={isActive ? "true" : undefined}
               className={`flex flex-col items-center gap-1 rounded-[0.875rem] text-xs ${
                 isActive ? "font-extrabold" : "font-medium text-muted"

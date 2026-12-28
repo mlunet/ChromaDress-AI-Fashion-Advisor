@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { SECTION_TRANSITIONS } from "@/features/navigation/section-transition";
 import { getSwipeDirection, getSwipeTarget } from "@/features/navigation/swipe";
 
 /* Android uses swipes from the screen edges to go back. */
@@ -123,7 +124,9 @@ export function SwipeGestures() {
       }
 
       const href = getSwipeTarget(window.location.pathname, direction);
-      if (href) router.push(href);
+      if (href) {
+        router.push(href, { transitionTypes: [SECTION_TRANSITIONS[href]] });
+      }
     }
 
     document.addEventListener("touchstart", handleStart, { passive: true });

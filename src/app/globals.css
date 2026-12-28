@@ -143,6 +143,68 @@ body {
   overscroll-behavior: none;
 }
 
+/* Sections slide side by side, like two pages of the same strip. */
+::view-transition-old(.slide-left) {
+  --slide-to: -100%;
+  animation: section-out 300ms ease-out both;
+}
+
+::view-transition-new(.slide-left) {
+  --slide-from: 100%;
+  animation: section-in 300ms ease-out both;
+}
+
+::view-transition-old(.slide-right) {
+  --slide-to: 100%;
+  animation: section-out 300ms ease-out both;
+}
+
+::view-transition-new(.slide-right) {
+  --slide-from: -100%;
+  animation: section-in 300ms ease-out both;
+}
+
+@keyframes section-out {
+  to {
+    translate: var(--slide-to);
+  }
+}
+
+@keyframes section-in {
+  from {
+    translate: var(--slide-from);
+  }
+}
+
+/* The bottom bar stays still, above the sliding pages. */
+::view-transition-group(bottom-bar) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(bottom-bar) {
+  display: none;
+}
+
+::view-transition-new(bottom-bar) {
+  animation: none;
+}
+
+/* Taps still reach the page while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Separate rule: a browser without view transitions drops the whole selector list. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: must override the slide rules */
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -15,7 +15,7 @@ The photo of the garment is the picture on the page and Wada's combination sits 
 
 It is used in a bedroom, under daylight or artificial light, usually on a phone, while getting dressed. It must answer "what goes with this?" at a glance and explain the answer in plain words.
 
-Motion is small and tells the user what changed: the matched garment arrives beside the chosen one, its color widens in the palette, the selection ring fades in. Use CSS transitions and keyframes, 200 to 350 ms, ease-out, with no animation library. With reduced motion turned on, changes are instant.
+Motion is small and tells the user what changed: the matched garment arrives beside the chosen one, its color widens in the palette, the selection ring fades in, the two sections slide side by side while the bottom bar stays still. Use CSS transitions and keyframes, 200 to 350 ms, ease-out, with no animation library. With reduced motion turned on, changes are instant.
 
 **Key Characteristics:**
 - Garment first, then palette, then matches
