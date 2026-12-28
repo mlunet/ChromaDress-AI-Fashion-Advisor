@@ -4,17 +4,24 @@ import { redirect } from "next/navigation";
 import { parseCredentials } from "@/features/auth/credentials";
 import { auth } from "@/lib/auth/server";
 
-export type SignInState = { error: string } | null;
+export type SignInState = {
+  error: string;
+  email: string;
+} | null;
 
 export async function signIn(
   _previousState: SignInState,
   formData: FormData,
 ): Promise<SignInState> {
+  const emailValue = formData.get("email");
+  const email = typeof emailValue === "string" ? emailValue : "";
+
   const credentials = parseCredentials(formData);
 
   if (!credentials) {
     return {
-      error: "Invalid email or password",
+      error: "Wrong email or password. Try again.",
+      email,
     };
   }
 
@@ -23,12 +30,14 @@ export async function signIn(
 
     if (result.error) {
       return {
-        error: "Invalid email or password",
+        error: "Wrong email or password. Try again.",
+        email,
       };
     }
   } catch {
     return {
-      error: "Error during sign-in.",
+      error: "Couldn't sign in. Check your connection and try again.",
+      email,
     };
   }
 
