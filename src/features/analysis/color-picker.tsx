@@ -98,7 +98,7 @@ export function ColorPicker({ dominantHex, selected, onSelect }: Props) {
         }}
       >
         <div className="px-4 pb-6">
-          <div className="sticky top-0 flex items-center justify-between bg-background py-3">
+          <div className="sticky top-0 z-10 flex items-center justify-between bg-background py-3">
             <h2 id={titleId} className="text-[1.1875rem] font-extrabold">
               All colors
             </h2>
