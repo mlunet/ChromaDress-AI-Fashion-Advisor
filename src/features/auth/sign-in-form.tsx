@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { signIn } from "@/features/auth/actions";
-import { EyeIcon } from "@/features/auth/password-icons";
+import { EyeIcon, EyeOffIcon } from "@/features/auth/password-icons";
 
 export function SignInForm() {
   const [state, formAction, isPending] = useActionState(signIn, null);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
@@ -25,20 +26,20 @@ export function SignInForm() {
         <div className="flex items-center rounded-[0.875rem] bg-surface has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-foreground">
           <input
             id="password"
-            type="password"
+            type={isPasswordVisible ? "text" : "password"}
             name="password"
             autoComplete="current-password"
             required
             className="field min-w-0 flex-1 focus-visible:outline-none"
           />
-          {/* TODO: toggle the password visibility */}
           <button
             type="button"
             aria-label="Show password"
-            aria-pressed={false}
+            aria-pressed={isPasswordVisible}
+            onClick={() => setIsPasswordVisible(!isPasswordVisible)}
             className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted"
           >
-            <EyeIcon />
+            {isPasswordVisible ? <EyeOffIcon /> : <EyeIcon />}
           </button>
         </div>
       </div>
