@@ -34,7 +34,7 @@ export async function GET(
   return new Response(image.body, {
     headers: {
       "Content-Type": image.contentType,
-      "Cache-Control": "private, max-age=3600",
+      "Cache-Control": "private, max-age=31536000, immutable",
     },
   });
 }
