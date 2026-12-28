@@ -17,6 +17,7 @@ export function SignInForm() {
           name="email"
           autoComplete="email"
           required
+          defaultValue={state?.email ?? ""}
           className="field"
         />
       </label>
