@@ -112,6 +112,20 @@ body {
     outline: 2px solid var(--foreground);
     outline-offset: 2px;
   }
+  button,
+  a,
+  label:has(input:is([type="file"], [type="radio"])) {
+    transition:
+      scale 100ms ease-out,
+      opacity 100ms ease-out;
+  }
+
+  :is(button, a, label:has(input:is([type="file"], [type="radio"]))):active:not(
+      :disabled
+    ) {
+    scale: 0.97;
+    opacity: 0.8;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 import { signOut } from "@/features/auth/actions";
+import { SignOutButton } from "@/features/auth/sign-out-button";
 import { requireUser } from "@/lib/auth/require-user";
 
 export async function UserMenu() {
@@ -33,9 +34,7 @@ export async function UserMenu() {
             {principal.email}
           </p>
           <form action={signOut}>
-            <button type="submit" className="button-secondary w-full">
-              Sign out
-            </button>
+            <SignOutButton />
           </form>
           <button
             type="button"
