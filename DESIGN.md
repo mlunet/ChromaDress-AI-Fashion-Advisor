@@ -73,7 +73,7 @@ The garment screen, top to bottom:
 3. Palette bar, 64px, one block per color of the combination (2 to 4). The blocks of the shown garments are wider. With nothing selected it shows the combination of the first match, or, with no matches, the first combination of the garment's color.
 4. One line explaining the combination.
 5. Matches in two columns, ordered by category, each with thumbnail, category and color name.
-6. Bottom bar with "Wardrobe" and "Add garment"; the current section is filled.
+6. Tab bar with "Wardrobe" and "New garment", each an icon above a 12px label, under a hairline. The current section has a surface-colored pill behind its icon.
 
 Tapping a match selects it; tapping it again clears the selection. Tapping the matched photo in the hero opens that garment's own screen.
 
@@ -103,6 +103,7 @@ A palette block close to the background color (white in light theme, black in da
 - **Do** keep touch targets at least 44px and show a visible focus ring.
 - **Do** use skeleton shapes while loading, and empty states that say what to do next.
 - **Do** report errors and destructive actions in words, with a confirmation before deleting.
+- **Do** keep one filled button per screen, for the action that confirms. Navigation is never a filled button.
 
 ### Don't:
 - **Don't** color the interface around a photo with the garment's color.

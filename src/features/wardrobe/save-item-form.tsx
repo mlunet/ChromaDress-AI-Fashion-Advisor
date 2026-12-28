@@ -59,12 +59,7 @@ export function SaveItemForm({
     >
       <label className="flex flex-col gap-1 text-sm">
         Category
-        <select
-          name="category"
-          required
-          defaultValue=""
-          className="rounded-md border border-neutral-400 bg-transparent px-3 py-2"
-        >
+        <select name="category" required defaultValue="" className="field">
           <option value="" disabled>
             Choose a category
           </option>
@@ -79,7 +74,7 @@ export function SaveItemForm({
       <button
         type="submit"
         disabled={isPending || state?.success}
-        className="rounded-md bg-neutral-900 px-4 py-2 text-white disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900"
+        className="button-primary"
       >
         {isPending ? "Saving..." : "Save to wardrobe"}
       </button>

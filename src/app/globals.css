@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --surface: #f0f0f0;
+  --foreground: #111111;
+  --muted: #595959;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #181818;
+    --surface: #2a2a2a;
+    --foreground: #f4f4f4;
+    --muted: #b0b0b0;
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-libre-franklin);
+  --font-sans: var(--font-libre-franklin);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@utility button-primary {
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-foreground px-6 text-[0.9375rem] font-extrabold text-background;
+  @apply disabled:cursor-default disabled:opacity-50 has-disabled:cursor-default has-disabled:opacity-50;
+  @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground;
+}
+
+@utility button-secondary {
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-surface px-6 text-[0.9375rem] font-medium text-foreground;
+  @apply disabled:cursor-default disabled:opacity-50 has-disabled:cursor-default has-disabled:opacity-50;
+  @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground;
+}
+
+@utility field {
+  @apply min-h-12 rounded-[0.875rem] bg-surface px-4 text-base text-foreground;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must override every animation */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must override every animation */
+    transition: none !important;
+  }
 }
