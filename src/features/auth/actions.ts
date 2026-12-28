@@ -14,7 +14,7 @@ export async function signIn(
 
   if (!credentials) {
     return {
-      error: "Invalid email or password",
+      error: "Wrong email or password. Try again.",
     };
   }
 
@@ -23,12 +23,12 @@ export async function signIn(
 
     if (result.error) {
       return {
-        error: "Invalid email or password",
+        error: "Wrong email or password. Try again.",
       };
     }
   } catch {
     return {
-      error: "Error during sign-in.",
+      error: "Couldn't sign in. Check your connection and try again.",
     };
   }
 

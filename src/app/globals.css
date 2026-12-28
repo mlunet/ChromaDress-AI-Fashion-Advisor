@@ -20,6 +20,45 @@
   }
 }
 
+/*
+ * Sign-in illustration only, never interface colors. Wada combinations:
+ * light 279 (Ecru, Dark Tyrian Blue, Raw Sienna),
+ * dark 320 (Sulpher Yellow, Light Glaucous Blue, Coral Red).
+ */
+:root {
+  --hanger: #3a3a3a;
+  --sweater: #c2ae93;
+  --sweater-shade: #a8937a;
+  --sweater-light: #d3c2aa;
+  --trousers: #12354e;
+  --trousers-shade: #0a2438;
+  --trousers-line: #2f5a7a;
+  --trousers-edge: #0a2438;
+  --jacket: #bb7125;
+  --jacket-shade: #94581a;
+  --jacket-light: #cd8a44;
+  --jacket-inside: #6f4113;
+  --jacket-button: #4a2b0c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hanger: #c9c9c9;
+    --sweater: #f5ecc2;
+    --sweater-shade: #cdc295;
+    --sweater-light: #fffae0;
+    --trousers: #a5c8d1;
+    --trousers-shade: #86adb8;
+    --trousers-line: #5f8894;
+    --trousers-edge: #5f8894;
+    --jacket: #f58e84;
+    --jacket-shade: #d06c62;
+    --jacket-light: #ffaba2;
+    --jacket-inside: #a04b43;
+    --jacket-button: #7a2e27;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
