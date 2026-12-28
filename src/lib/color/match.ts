@@ -10,6 +10,7 @@ export const MATCH_TOLERANCE = 5;
 export type ColorMatch = {
   partnerName: string;
   distance: number;
+  combinationId: number;
 };
 
 const difference = differenceCiede2000();
@@ -36,8 +37,15 @@ export function findColorMatch<T extends PaletteColorWithCombinations>(
     return null;
   }
 
+  const matchingPalette = targetPalettes.find((p) =>
+    p.colors.some((color) => color.name === nearest.name),
+  );
+
+  if (!matchingPalette) return null;
+
   return {
     partnerName: nearest.name,
     distance,
+    combinationId: matchingPalette.id,
   };
 }

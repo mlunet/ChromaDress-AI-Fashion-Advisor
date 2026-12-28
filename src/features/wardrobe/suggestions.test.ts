@@ -25,7 +25,12 @@ const blueBottom = item("bottom", "bottom", "blue");
 describe("getSuggestions", () => {
   it("suggests a matching item with the palette colors behind it", () => {
     expect(getSuggestions(pinkTop, [blueBottom], palette)).toEqual([
-      { item: blueBottom, distance: 0, palettePair: ["pink", "blue"] },
+      {
+        item: blueBottom,
+        distance: 0,
+        palettePair: ["pink", "blue"],
+        combinationId: 1,
+      },
     ]);
   });
 
@@ -65,6 +70,8 @@ describe("getSuggestions", () => {
     expect(fromTop[0]?.palettePair).toEqual(["pink", "blue"]);
     expect(fromBottom[0]?.palettePair).toEqual(["blue", "pink"]);
     expect(fromBottom[0]?.distance).toBe(fromTop[0]?.distance);
+    expect(fromTop[0]?.combinationId).toBe(1);
+    expect(fromBottom[0]?.combinationId).toBe(1);
   });
 
   it("sorts by distance, keeping the wardrobe order on ties", () => {
