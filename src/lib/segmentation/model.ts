@@ -7,6 +7,7 @@ let sessionPromise: Promise<InferenceSession> | undefined;
 async function loadOrt() {
   const ort = await import("onnxruntime-web/wasm");
   ort.env.wasm.wasmPaths = "/ort/";
+  ort.env.wasm.proxy = true;
   return ort;
 }
 

@@ -26,7 +26,7 @@ export function BottomBarLinks({ active }: { active: Section | null }) {
   return (
     <nav
       aria-label="Main"
-      className="sticky bottom-0 border-t border-foreground/15 bg-background"
+      className="sticky bottom-0 h-(--bottom-bar-height) border-t border-foreground/15 bg-background"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 px-4 py-2">
         {LINKS.map(({ section, href, label, icon }) => {

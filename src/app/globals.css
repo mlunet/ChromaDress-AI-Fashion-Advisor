@@ -7,6 +7,7 @@
   --foreground: #111111;
   --muted: #595959;
   --danger: #b3261e;
+  --bottom-bar-height: 4.3125rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,10 +32,18 @@
 
 @theme {
   --animate-fade-in: fade-in 250ms ease-out;
+  --animate-slide-in: slide-in 250ms ease-out;
 
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      translate: 2rem 0;
     }
   }
 }
@@ -68,6 +77,7 @@ body {
 /* Bottom sheet, for a <dialog> or a popover */
 @utility sheet {
   @apply mx-auto mt-auto mb-0 w-full max-w-md rounded-t-3xl bg-background text-foreground;
+  overscroll-behavior: contain;
   translate: 0 100%;
   transition:
     translate 250ms ease-out,
@@ -126,6 +136,11 @@ body {
     scale: 0.97;
     opacity: 0.8;
   }
+}
+
+/* While a sheet is open, dragging down must not reload the page. */
+:root:has(.sheet:is([open], :popover-open)) {
+  overscroll-behavior: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
