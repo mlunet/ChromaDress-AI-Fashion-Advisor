@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { BackButton } from "@/features/wardrobe/back-button";
 import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import type { ItemView, MatchView } from "@/features/wardrobe/item-view";
@@ -6,7 +9,6 @@ import { PaletteBar } from "@/features/wardrobe/palette-bar";
 
 const HERO_SHAPE = "h-85 rounded-3xl";
 
-// With a match, the two photos sit side by side.
 function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
   return (
     <div className={`grid gap-2 ${match ? "grid-cols-2" : "grid-cols-1"}`}>
@@ -50,7 +52,17 @@ function MatchCard({
 }
 
 export function ItemScreen({ view }: { view: ItemView }) {
+  const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
+
   const { combination, matches } = view;
+
+  const selectedMatch = matches.find((match) => match.id === selectedMatchId);
+
+  const displayedCombination = selectedMatch?.combination ?? combination;
+
+  function handleMatchClick(matchId: string) {
+    setSelectedMatchId((current) => (current === matchId ? null : matchId));
+  }
 
   return (
     <div className="space-y-3">
@@ -59,11 +71,11 @@ export function ItemScreen({ view }: { view: ItemView }) {
         <h1 className="text-[1.0625rem] font-extrabold">{view.title}</h1>
       </header>
 
-      <ItemHero item={view} />
+      <ItemHero item={view} match={selectedMatch} />
 
-      <PaletteBar blocks={combination.blocks} />
+      <PaletteBar blocks={displayedCombination.blocks} />
 
-      <p className="text-sm text-muted">{combination.explanation}</p>
+      <p className="text-sm text-muted">{displayedCombination.explanation}</p>
 
       <section className="space-y-3 pt-3">
         <h2 className="text-[1.1875rem] font-extrabold">Goes well with</h2>
@@ -77,16 +89,22 @@ export function ItemScreen({ view }: { view: ItemView }) {
           </p>
         ) : (
           <ul className="grid grid-cols-2 gap-x-2 gap-y-4">
-            {matches.map((match) => (
-              <li key={match.id}>
-                <Link
-                  href={`/wardrobe/${match.id}`}
-                  className="block rounded-[0.875rem]"
-                >
-                  <MatchCard match={match} />
-                </Link>
-              </li>
-            ))}
+            {matches.map((match) => {
+              const selected = match.id === selectedMatchId;
+
+              return (
+                <li key={match.id}>
+                  <button
+                    type="button"
+                    className="block w-full cursor-pointer rounded-[0.875rem]"
+                    onClick={() => handleMatchClick(match.id)}
+                    aria-pressed={selected}
+                  >
+                    <MatchCard match={match} selected={selected} />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
