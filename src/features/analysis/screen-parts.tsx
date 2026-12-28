@@ -80,7 +80,7 @@ export function ScreenFooter({ children }: { children: ReactNode }) {
   );
 }
 
-export function PhotoInput({
+function PhotoInput({
   label,
   capture,
   className,
@@ -102,5 +102,28 @@ export function PhotoInput({
         className="sr-only"
       />
     </label>
+  );
+}
+
+/* Android opens only the gallery without "capture", so the camera needs its own button. */
+export function PhotoButtons({
+  onChange,
+}: {
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+}) {
+  return (
+    <>
+      <PhotoInput
+        label="Take photo"
+        capture="environment"
+        onChange={onChange}
+        className="button-primary hidden pointer-coarse:inline-flex"
+      />
+      <PhotoInput
+        label="Choose from gallery"
+        onChange={onChange}
+        className="button-primary pointer-coarse:button-secondary"
+      />
+    </>
   );
 }

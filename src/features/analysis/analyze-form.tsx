@@ -13,7 +13,7 @@ import type {
 } from "@/features/analysis/analyze-pixels";
 import {
   HeaderButton,
-  PhotoInput,
+  PhotoButtons,
   ScreenFooter,
   ScreenHeader,
   StepBar,
@@ -115,17 +115,7 @@ export function AnalyzeForm() {
         </div>
 
         <div className="flex flex-col gap-2 pb-4">
-          <PhotoInput
-            label="Take photo"
-            capture="environment"
-            onChange={handleChange}
-            className="button-primary hidden pointer-coarse:inline-flex"
-          />
-          <PhotoInput
-            label="Choose from gallery"
-            onChange={handleChange}
-            className="button-primary pointer-coarse:button-secondary"
-          />
+          <PhotoButtons onChange={handleChange} />
         </div>
       </div>
     );
@@ -184,11 +174,7 @@ export function AnalyzeForm() {
           </p>
         </div>
         <ScreenFooter>
-          <PhotoInput
-            label="Try another photo"
-            onChange={handleChange}
-            className="button-primary"
-          />
+          <PhotoButtons onChange={handleChange} />
         </ScreenFooter>
       </div>
     );
