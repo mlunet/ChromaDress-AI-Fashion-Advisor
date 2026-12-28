@@ -76,7 +76,18 @@ export function ItemMenu({ itemId }: { itemId: string }) {
         </button>
       </div>
 
-      <dialog ref={dialogRef} aria-labelledby={titleId} className="sheet">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes a modal dialog */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        className="sheet"
+        onClick={(event) => {
+          // The content fills the dialog, so only a tap outside targets it.
+          if (event.target === event.currentTarget && !isPending) {
+            event.currentTarget.close();
+          }
+        }}
+      >
         <div className="flex flex-col gap-2 p-4 pb-6">
           <h2 id={titleId} className="text-[1.1875rem] font-extrabold">
             Delete this garment?
