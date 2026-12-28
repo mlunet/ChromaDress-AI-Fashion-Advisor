@@ -7,6 +7,7 @@
   --foreground: #111111;
   --muted: #595959;
   --danger: #b3261e;
+  --bottom-bar-height: 4.3125rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,10 +32,18 @@
 
 @theme {
   --animate-fade-in: fade-in 250ms ease-out;
+  --animate-slide-in: slide-in 250ms ease-out;
 
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      translate: 2rem 0;
     }
   }
 }

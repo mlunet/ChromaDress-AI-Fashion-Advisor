@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { ScreenFooter } from "@/features/analysis/screen-parts";
 import { saveItem } from "@/features/wardrobe/actions";
 import type { itemCategoryEnum } from "@/lib/db/schema";
 import { resizeImage } from "@/lib/image/resize";
@@ -29,6 +30,8 @@ export function SaveItemForm({
   wadaName,
   onLockChange,
 }: Props) {
+  const [category, setCategory] = useState<string | null>(null);
+
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -55,32 +58,45 @@ export function SaveItemForm({
     <form
       action={formAction}
       onSubmit={() => onLockChange(true)}
-      className="flex max-w-sm flex-col gap-3"
+      className="flex flex-1 flex-col"
     >
-      <label className="flex flex-col gap-1 text-sm">
-        Category
-        <select name="category" required defaultValue="" className="field">
-          <option value="" disabled>
-            Choose a category
-          </option>
-          {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <fieldset className="space-y-2 pb-4">
+        <legend className="sr-only">Category</legend>
+        {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
+          <label
+            key={value}
+            className="relative flex min-h-13 cursor-pointer items-center rounded-full border-2 border-transparent bg-surface px-5 text-[0.9375rem] font-medium has-checked:border-foreground has-checked:font-extrabold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground"
+          >
+            <input
+              type="radio"
+              name="category"
+              value={value}
+              // defaultChecked keeps the choice when React resets the form.
+              defaultChecked={category === value}
+              onChange={() => setCategory(value)}
+              required
+              className="sr-only"
+            />
+            {label}
+          </label>
+        ))}
+      </fieldset>
 
-      <button
-        type="submit"
-        disabled={isPending || state?.success}
-        className="button-primary"
-      >
-        {isPending ? "Saving..." : "Save to wardrobe"}
-      </button>
-
-      {state?.success && <output>Item saved</output>}
-      {state?.error && <p role="alert">{state.error}</p>}
+      <ScreenFooter>
+        {state?.success && <output className="text-sm">Item saved</output>}
+        {state?.error && (
+          <p role="alert" className="text-sm">
+            {state.error}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={!category || isPending || state?.success}
+          className="button-primary"
+        >
+          {isPending ? "Saving..." : "Save to wardrobe"}
+        </button>
+      </ScreenFooter>
     </form>
   );
 }
