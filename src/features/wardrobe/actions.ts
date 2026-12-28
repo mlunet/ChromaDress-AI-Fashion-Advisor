@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { RedirectType, redirect } from "next/navigation";
 import { z } from "zod";
 import { parseNewItem } from "@/features/wardrobe/new-items";
 import { getItem } from "@/features/wardrobe/queries";
@@ -94,5 +95,5 @@ export async function deleteItem(itemId: string) {
   }
 
   revalidatePath("/wardrobe");
-  return { success: true };
+  redirect("/wardrobe", RedirectType.replace);
 }

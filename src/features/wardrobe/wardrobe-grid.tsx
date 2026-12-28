@@ -1,44 +1,56 @@
 import Link from "next/link";
-import { ColorLabel } from "@/features/wardrobe/color-label";
-import { DeleteItemButton } from "@/features/wardrobe/delete-item-button";
-import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import { getItems } from "@/features/wardrobe/queries";
+import {
+  type WardrobeCard,
+  WardrobeItems,
+} from "@/features/wardrobe/wardrobe-items";
+import colors from "@/lib/color/colors.json";
+
+const HEX_BY_NAME = new Map(colors.map((color) => [color.name, color.hex]));
 
 export async function WardrobeGrid() {
   const items = await getItems();
 
   if (items.length === 0) {
     return (
-      <p>
-        Your wardrobe is empty.{" "}
-        <Link href="/analyze" className="underline">
-          Add your first item
+      <div className="flex flex-col items-center gap-3 px-4 py-16 text-center">
+        <span className="flex size-24 items-center justify-center rounded-full bg-surface">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-11"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M14 6a2 2 0 1 0-4 0c0 1.7.7 3 2 4l8 4.4a2 2 0 0 1 1 1.8v.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.8a2 2 0 0 1 1-1.8l8-4.4" />
+          </svg>
+        </span>
+        <h2 className="mt-2 text-[1.1875rem] font-extrabold">
+          Your wardrobe is empty
+        </h2>
+        <p className="mb-3 text-sm text-muted">
+          Photograph a garment to find its color and see what goes with it.
+        </p>
+        <Link href="/analyze" className="button-primary">
+          Add your first garment
         </Link>
-      </p>
+      </div>
     );
   }
 
-  return (
-    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {items.map((item, index) => (
-        <li key={item.id} className="space-y-2">
-          <Link href={`/wardrobe/${item.id}`} className="block space-y-2">
-            <ItemPhoto
-              id={item.id}
-              alt={`${item.category} in ${item.colors[0]?.wadaName}`}
-              eager={index < 4}
-            />
+  const wardrobeCards: WardrobeCard[] = items.map((item) => {
+    const mainColor = item.colors.find((color) => color.position === 0);
 
-            <p className="text-sm capitalize">{item.category}</p>
+    return {
+      id: item.id,
+      category: item.category,
+      colorName: mainColor?.wadaName ?? "",
+      hex: mainColor ? HEX_BY_NAME.get(mainColor.wadaName) : undefined,
+    };
+  });
 
-            {item.colors.map((color) => (
-              <ColorLabel key={color.id} name={color.wadaName} />
-            ))}
-          </Link>
-
-          <DeleteItemButton itemId={item.id} />
-        </li>
-      ))}
-    </ul>
-  );
+  return <WardrobeItems items={wardrobeCards} />;
 }

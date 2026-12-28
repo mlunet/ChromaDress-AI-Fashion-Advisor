@@ -42,7 +42,7 @@ Wada colors come from `src/lib/color/colors.json` and are never redefined as int
 
 ### Named Rules
 
-**The Colorless Chrome Rule.** No accent color. Buttons, rings, icons and messages use the neutrals only.
+**The Colorless Chrome Rule.** No accent color. Buttons, rings, icons and messages use the neutrals only. Exception: the button that confirms a deletion uses danger (#b3261e light, #ff8a80 dark).
 
 **The Reference Swatch Rule.** A Wada color is shown beside a photo, never behind it or over it. The photo's real color will differ, and the two must not be forced to match.
 

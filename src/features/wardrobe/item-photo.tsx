@@ -21,7 +21,7 @@ export function ItemPhoto({
       height={400}
       unoptimized
       loading={eager ? "eager" : "lazy"}
-      className={`w-full bg-surface object-cover ${className}`}
+      className={`w-full photo-placeholder object-cover ${className}`}
     />
   );
 }

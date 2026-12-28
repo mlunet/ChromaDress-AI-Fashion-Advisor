@@ -32,7 +32,7 @@ export async function signIn(
     };
   }
 
-  redirect("/");
+  redirect("/wardrobe");
 }
 
 export async function signOut() {
