@@ -15,7 +15,7 @@ export function SignInForm() {
           name="email"
           autoComplete="email"
           required
-          className="rounded-md border border-neutral-400 bg-transparent px-3 py-2"
+          className="field"
         />
       </label>
 
@@ -26,17 +26,13 @@ export function SignInForm() {
           name="password"
           autoComplete="current-password"
           required
-          className="rounded-md border border-neutral-400 bg-transparent px-3 py-2"
+          className="field"
         />
       </label>
 
       {state?.error && <p role="alert">{state.error}</p>}
 
-      <button
-        type="submit"
-        className="rounded-md bg-neutral-900 px-4 py-2 text-white disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900"
-        disabled={isPending}
-      >
+      <button type="submit" className="button-primary" disabled={isPending}>
         Sign in
       </button>
     </form>

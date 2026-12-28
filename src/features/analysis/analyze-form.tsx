@@ -63,15 +63,18 @@ export function AnalyzeForm() {
     <div>
       <div className="flex flex-wrap gap-3">
         {[
-          { label: "Take photo", capture: "environment" as const },
-          { label: "Choose from gallery", capture: undefined },
-        ].map(({ label, capture }) => (
-          <label
-            key={label}
-            className={`cursor-pointer rounded-md border border-neutral-400 px-4 py-2 focus-within:outline-2 ${
-              capture ? "hidden pointer-coarse:block" : ""
-            }`}
-          >
+          {
+            label: "Take photo",
+            capture: "environment" as const,
+            style: "button-primary hidden pointer-coarse:inline-flex",
+          },
+          {
+            label: "Choose from gallery",
+            capture: undefined,
+            style: "button-secondary",
+          },
+        ].map(({ label, capture, style }) => (
+          <label key={label} className={style}>
             {label}
             <input
               type="file"

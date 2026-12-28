@@ -31,6 +31,22 @@ body {
   color: var(--foreground);
 }
 
+@utility button-primary {
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-foreground px-6 text-[0.9375rem] font-extrabold text-background;
+  @apply disabled:cursor-default disabled:opacity-50 has-disabled:cursor-default has-disabled:opacity-50;
+  @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground;
+}
+
+@utility button-secondary {
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-surface px-6 text-[0.9375rem] font-medium text-foreground;
+  @apply disabled:cursor-default disabled:opacity-50 has-disabled:cursor-default has-disabled:opacity-50;
+  @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground;
+}
+
+@utility field {
+  @apply min-h-12 rounded-[0.875rem] bg-surface px-4 text-base text-foreground;
+}
+
 @layer base {
   :focus-visible {
     outline: 2px solid var(--foreground);
