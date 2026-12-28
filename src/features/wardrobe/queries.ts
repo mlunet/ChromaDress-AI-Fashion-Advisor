@@ -1,7 +1,9 @@
 import "server-only";
 
 import { and, desc, eq } from "drizzle-orm";
+import { getSuggestions } from "@/features/wardrobe/suggestions";
 import { requireUser } from "@/lib/auth/require-user";
+import colors from "@/lib/color/colors.json";
 import { db } from "@/lib/db";
 import { items } from "@/lib/db/schema";
 
@@ -26,4 +28,20 @@ export async function getItem(itemId: string) {
       colors: true,
     },
   });
+}
+
+export async function getItemWithSuggestions(itemId: string) {
+  const wardrobe = await getItems();
+  const item = wardrobe.find((candidate) => candidate.id === itemId);
+
+  if (!item) {
+    return null;
+  }
+
+  const suggestions = getSuggestions(item, wardrobe, colors);
+
+  return {
+    item,
+    suggestions,
+  };
 }
