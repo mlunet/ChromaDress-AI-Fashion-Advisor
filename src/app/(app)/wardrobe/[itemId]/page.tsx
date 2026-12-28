@@ -1,14 +1,11 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { ItemDetails } from "@/features/wardrobe/item-details";
+import { ItemSkeleton } from "@/features/wardrobe/item-skeleton";
 
 export default function ItemPage({ params }: PageProps<"/wardrobe/[itemId]">) {
   return (
-    <main className="space-y-4 p-6">
-      <Link href="/wardrobe" className="underline">
-        Back to wardrobe
-      </Link>
-      <Suspense fallback={<p>Loading item...</p>}>
+    <main className="mx-auto w-full max-w-md p-4">
+      <Suspense fallback={<ItemSkeleton />}>
         {params.then(({ itemId }) => (
           <ItemDetails itemId={itemId} />
         ))}
