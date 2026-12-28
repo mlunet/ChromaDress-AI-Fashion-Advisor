@@ -15,6 +15,7 @@ describe("findColorMatch", () => {
     expect(findColorMatch(pink, blue, palette)).toEqual({
       partnerName: "blue",
       distance: 0,
+      combinationId: 1,
     });
   });
 
@@ -66,6 +67,23 @@ describe("findColorMatch", () => {
       colors,
     );
 
-    expect(match).toEqual({ partnerName: "Cerulian Blue", distance: 0 });
+    expect(match).toEqual({
+      partnerName: "Cerulian Blue",
+      distance: 0,
+      combinationId: 227,
+    });
+  });
+
+  it("returns the combination that holds the partner", () => {
+    expect(findColorMatch(pink, green, palette)?.combinationId).toBe(2);
+  });
+
+  it("takes the target's first combination holding the partner", () => {
+    const target = { ...pink, combinations: [7, 4] };
+    const partner = { ...blue, combinations: [4, 7] };
+
+    const match = findColorMatch(target, partner, [target, partner]);
+
+    expect(match?.combinationId).toBe(7);
   });
 });

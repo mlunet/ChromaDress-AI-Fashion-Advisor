@@ -4,9 +4,15 @@ type Props = {
   id: string;
   alt: string;
   eager?: boolean;
+  className?: string;
 };
 
-export function ItemPhoto({ id, alt, eager = false }: Props) {
+export function ItemPhoto({
+  id,
+  alt,
+  eager = false,
+  className = "aspect-square rounded-[0.875rem]",
+}: Props) {
   return (
     <Image
       src={`/api/images/${id}`}
@@ -15,7 +21,7 @@ export function ItemPhoto({ id, alt, eager = false }: Props) {
       height={400}
       unoptimized
       loading={eager ? "eager" : "lazy"}
-      className="aspect-square w-full rounded-[0.875rem] bg-surface object-cover"
+      className={`w-full bg-surface object-cover ${className}`}
     />
   );
 }

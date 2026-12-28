@@ -14,6 +14,7 @@ export type Suggestion<T> = {
   item: T;
   distance: number;
   palettePair: [string, string];
+  combinationId: number;
 };
 
 const compatibleCategories: Record<Category, Category[]> = {
@@ -36,12 +37,6 @@ export function getSuggestions<T extends MatchableItem>(
     return name ? colorByName.get(name) : undefined;
   }
 
-  const targetColorName = target.colors.find(
-    (color) => color.position === 0,
-  )?.wadaName;
-
-  if (!targetColorName) return [];
-
   const targetColor = getMainColor(target);
 
   if (!targetColor) return [];
@@ -51,12 +46,6 @@ export function getSuggestions<T extends MatchableItem>(
       if (!compatibleCategories[target.category].includes(item.category)) {
         return [];
       }
-
-      const itemColorName = item.colors.find(
-        (color) => color.position === 0,
-      )?.wadaName;
-
-      if (!itemColorName) return [];
 
       const itemColor = getMainColor(item);
 
@@ -71,6 +60,7 @@ export function getSuggestions<T extends MatchableItem>(
             item,
             distance: forward.distance,
             palettePair: [targetColor.name, forward.partnerName],
+            combinationId: forward.combinationId,
           },
         ];
       }
@@ -81,6 +71,7 @@ export function getSuggestions<T extends MatchableItem>(
             item,
             distance: backward.distance,
             palettePair: [backward.partnerName, itemColor.name],
+            combinationId: backward.combinationId,
           },
         ];
       }

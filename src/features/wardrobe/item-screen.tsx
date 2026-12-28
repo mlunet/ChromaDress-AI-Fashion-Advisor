@@ -1,0 +1,133 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { BackButton } from "@/features/wardrobe/back-button";
+import { ItemPhoto } from "@/features/wardrobe/item-photo";
+import type { ItemView, MatchView } from "@/features/wardrobe/item-view";
+import { PaletteBar } from "@/features/wardrobe/palette-bar";
+
+const HERO_SHAPE = "h-85 rounded-3xl";
+
+function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
+  // The last selected match stays on screen while its photo closes.
+  const [lastMatch, setLastMatch] = useState(match);
+  if (match && match !== lastMatch) setLastMatch(match);
+
+  const shown = match ?? lastMatch;
+
+  return (
+    <div className="flex">
+      <div className="min-w-0 flex-1">
+        <ItemPhoto id={item.id} alt={item.title} className={HERO_SHAPE} eager />
+      </div>
+
+      {shown && (
+        <Link
+          href={`/wardrobe/${shown.id}`}
+          aria-label={`Open ${shown.colorName} ${shown.category}`}
+          inert={!match}
+          className={`min-w-0 basis-0 overflow-hidden rounded-3xl transition-[flex-grow,margin,opacity] duration-300 ease-out starting:ml-0 starting:grow-0 starting:opacity-0 ${
+            match ? "ml-2 grow opacity-100" : "ml-0 grow-0 opacity-0"
+          }`}
+        >
+          {/* The key restarts the fade when another match is selected. */}
+          <ItemPhoto
+            key={shown.id}
+            id={shown.id}
+            alt=""
+            className={`${HERO_SHAPE} animate-fade-in`}
+            eager
+          />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function MatchCard({
+  match,
+  selected = false,
+}: {
+  match: MatchView;
+  selected?: boolean;
+}) {
+  return (
+    <span className="block text-left">
+      <ItemPhoto
+        id={match.id}
+        alt=""
+        className={`aspect-square rounded-[0.875rem] ring-2 transition-shadow duration-200 ease-out ${
+          selected ? "ring-foreground" : "ring-transparent"
+        }`}
+      />
+      <span className="mt-1.5 block text-xs text-muted capitalize">
+        {match.category}
+      </span>
+      <span className="block text-sm font-extrabold">{match.colorName}</span>
+    </span>
+  );
+}
+
+export function ItemScreen({ view }: { view: ItemView }) {
+  const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
+
+  const { combination, matches } = view;
+
+  const selectedMatch = matches.find((match) => match.id === selectedMatchId);
+
+  const displayedCombination = selectedMatch?.combination ?? combination;
+
+  function handleMatchClick(matchId: string) {
+    setSelectedMatchId((current) => (current === matchId ? null : matchId));
+  }
+
+  return (
+    <div className="space-y-3">
+      <header className="flex items-center gap-3">
+        <BackButton />
+        <h1 className="text-[1.0625rem] font-extrabold">{view.title}</h1>
+      </header>
+
+      <ItemHero item={view} match={selectedMatch} />
+
+      <PaletteBar blocks={displayedCombination.blocks} />
+
+      <p aria-live="polite" className="text-sm text-muted">
+        {displayedCombination.explanation}
+      </p>
+
+      <section className="space-y-3 pt-3">
+        <h2 className="text-[1.1875rem] font-extrabold">Goes well with</h2>
+
+        {matches.length === 0 ? (
+          <p className="text-sm text-muted">
+            Nothing in your wardrobe matches yet.{" "}
+            <Link href="/analyze" className="text-foreground underline">
+              Add another garment
+            </Link>
+          </p>
+        ) : (
+          <ul className="grid grid-cols-2 gap-x-2 gap-y-4">
+            {matches.map((match) => {
+              const selected = match.id === selectedMatchId;
+
+              return (
+                <li key={match.id}>
+                  <button
+                    type="button"
+                    className="block w-full cursor-pointer rounded-[0.875rem]"
+                    onClick={() => handleMatchClick(match.id)}
+                    aria-pressed={selected}
+                  >
+                    <MatchCard match={match} selected={selected} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
