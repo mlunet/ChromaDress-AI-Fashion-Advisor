@@ -11,6 +11,7 @@ import type {
   AnalyzedPixels,
   WadaColor,
 } from "@/features/analysis/analyze-pixels";
+import { createRunTracker } from "@/features/analysis/run-tracker";
 import {
   HeaderButton,
   PhotoButtons,
@@ -33,6 +34,7 @@ export function AnalyzeForm() {
   const [isChoosingCategory, setIsChoosingCategory] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [tracker] = useState(createRunTracker);
 
   useEffect(() => {
     preloadAnalyzer().catch(console.error);
@@ -59,28 +61,42 @@ export function AnalyzeForm() {
 
     event.target.value = "";
 
+    handleDiscard();
+
+    const isCurrent = tracker.start();
+
     setFile(selected);
-    setResult(null);
-    setError(null);
     setIsLoading(true);
-    setPickedColor(null);
-    setIsChoosingCategory(false);
-    setIsLocked(false);
 
     try {
       const analysis = await analyzeGarment(selected);
+
+      if (!isCurrent()) return;
+
       setResult(analysis);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
+
       console.error(err);
       setError("Error during image analysis");
     } finally {
-      setIsLoading(false);
+      if (isCurrent()) {
+        setIsLoading(false);
+      }
     }
   }
 
   // Used by both "Cancel" and "Discard".
   function handleDiscard() {
-    // Step 3: your code goes here.
+    tracker.cancel();
+
+    setFile(null);
+    setResult(null);
+    setError(null);
+    setIsLoading(false);
+    setPickedColor(null);
+    setIsChoosingCategory(false);
+    setIsLocked(false);
   }
 
   function showStep(choosingCategory: boolean) {
