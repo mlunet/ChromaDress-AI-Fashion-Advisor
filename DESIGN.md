@@ -1,0 +1,111 @@
+---
+name: ChromaDress
+description: Your garment first, Wada's colors beside it.
+---
+
+<!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
+
+# Design System: ChromaDress
+
+## Overview
+
+**Creative North Star: "The magazine page"**
+
+The photo of the garment is the picture on the page and Wada's combination sits under it, like the color key of a fashion spread. The interface around them is neutral and quiet: the only color on screen comes from the user's photos and from Wada.
+
+It is used in a bedroom, under daylight or artificial light, usually on a phone, while getting dressed. It must answer "what goes with this?" at a glance and explain the answer in plain words.
+
+Motion is small and tells the user what changed: the matched garment arrives beside the chosen one, its color widens in the palette, the selection ring fades in. Use CSS transitions and keyframes, 200 to 350 ms, ease-out, with no animation library. With reduced motion turned on, changes are instant.
+
+**Key Characteristics:**
+- Garment first, then palette, then matches
+- Rounded shapes everywhere
+- Colorless interface, light and dark following the system setting
+- Designed for real photos, backgrounds included
+
+## Colors
+
+A neutral interface that lets garment photos and Wada colors carry all the color.
+
+### Neutral
+
+| Role | Light | Dark |
+|---|---|---|
+| Background | `#ffffff` | `#181818` |
+| Surface (cards, secondary buttons) | `#f0f0f0` | `#2a2a2a` |
+| Text and primary fill | `#111111` | `#f4f4f4` |
+| Secondary text | `#595959` | `#b0b0b0` |
+
+### Content colors
+
+Wada colors come from `src/lib/color/colors.json` and are never redefined as interface tokens. Text on a Wada color is pure black or pure white, whichever contrasts more; this always reaches at least 4.5:1.
+
+### Named Rules
+
+**The Colorless Chrome Rule.** No accent color. Buttons, rings, icons and messages use the neutrals only.
+
+**The Reference Swatch Rule.** A Wada color is shown beside a photo, never behind it or over it. The photo's real color will differ, and the two must not be forced to match.
+
+**The Named Color Rule.** A color always appears with its name.
+
+## Typography
+
+**Family:** Libre Franklin, falling back to `system-ui, sans-serif`. One family for everything.
+
+### Hierarchy
+
+- **Page title** (800, 17px): the garment, as color plus type, for example "Dark Tyrian Blue trousers".
+- **Section title** (800, 19px): "Goes well with".
+- **Card name** (800, 14px): color name of a match.
+- **Button** (800 current or primary, 500 otherwise, 15px).
+- **Body** (400, 13 to 14px): explanations, in secondary text.
+- **Label** (400 to 500, 12px): category and names on palette blocks. Nothing is smaller.
+
+Sizes are fixed and written in rem. Form fields use at least 16px so phones do not zoom on focus.
+
+## Layout
+
+One column on phones, 16px side padding, 12px between blocks, 8px inside grids.
+
+The garment screen, top to bottom:
+1. Round back button and title.
+2. Hero photo, about 340px tall on a 390px wide phone. When a match is selected, the two photos sit side by side.
+3. Palette bar, 64px, one block per color of the combination (2 to 4). The blocks of the shown garments are wider. With nothing selected it shows the combination of the first match, or, with no matches, the first combination of the garment's color.
+4. One line explaining the combination.
+5. Matches in two columns, ordered by category, each with thumbnail, category and color name.
+6. Bottom bar with "Wardrobe" and "Add garment"; the current section is filled.
+
+Tapping a match selects it; tapping it again clears the selection. Tapping the matched photo in the hero opens that garment's own screen.
+
+On desktop (provisional, not yet mocked): photo on the left, palette and matches on the right, centered, at most about 1000px wide.
+
+Labels must have room to grow for the planned Italian version.
+
+## Elevation & Depth
+
+Flat. No shadows. Depth comes from the surface color against the background.
+
+## Shapes
+
+- Hero photo: 24px radius
+- Cards and palette bar: 20px radius
+- Thumbnails: 14px radius
+- Buttons: fully rounded; the back button is a 44px circle
+- Selection: 2px ring in the text color
+
+A palette block close to the background color (white in light theme, black in dark) keeps a thin outline so its edge stays visible.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** crop photos to fill their frame (`object-fit: cover`) and leave their colors untouched.
+- **Do** say whether a match is in a Wada combination or only close to one: "Close to Wada combination 279".
+- **Do** keep touch targets at least 44px and show a visible focus ring.
+- **Do** use skeleton shapes while loading, and empty states that say what to do next.
+- **Do** report errors and destructive actions in words, with a confirmation before deleting.
+
+### Don't:
+- **Don't** color the interface around a photo with the garment's color.
+- **Don't** truncate or clip a color name; let it wrap.
+- **Don't** use square corners, shadows or gradients.
+- **Don't** animate for decoration or delay a screen to show an animation.

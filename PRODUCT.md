@@ -79,4 +79,4 @@ The name ChromaDress is the only fixed element. Everything else about the identi
 ## Accessibility & Inclusion
 
 - Never convey a color by swatch alone: always give its name.
-- Proposed standard: WCAG 2.2 AA.
+- Standard: WCAG 2.2 AA.
