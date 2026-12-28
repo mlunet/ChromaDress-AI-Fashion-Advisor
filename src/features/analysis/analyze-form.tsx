@@ -1,6 +1,7 @@
 "use client";
 
-import { type ChangeEvent, useState } from "react";
+import Image from "next/image";
+import { type ChangeEvent, useEffect, useState } from "react";
 import { analyzeGarment } from "@/features/analysis/analyze-garment";
 import type {
   AnalyzedPixels,
@@ -30,6 +31,21 @@ export function AnalyzeForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [pickedColor, setPickedColor] = useState<WadaColor | null>(null);
   const [isLocked, setIsLocked] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+
+    return () => {
+      URL.revokeObjectURL(url);
+    };
+  }, [file]);
 
   const selectedColor = pickedColor ?? result?.color;
   const palettes = selectedColor ? getPalettes(selectedColor, colors) : [];
@@ -89,7 +105,26 @@ export function AnalyzeForm() {
           </label>
         ))}
       </div>
-      {isLoading && <p>Analyzing image, please wait...</p>}
+      {previewUrl && (
+        <div className="relative mt-4 max-w-sm">
+          <Image
+            src={previewUrl}
+            alt="Selected garment"
+            width={400}
+            height={400}
+            unoptimized
+            className="aspect-square w-full rounded-3xl object-cover"
+          />
+          {isLoading && (
+            <output className="absolute inset-0 flex items-end justify-center rounded-3xl p-4">
+              <span className="absolute inset-0 rounded-3xl bg-white/30 motion-safe:animate-pulse" />
+              <span className="relative rounded-full bg-black/70 px-4 py-2 text-sm text-white">
+                Finding your color…
+              </span>
+            </output>
+          )}
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
       {result && (
         <div className="mt-4 space-y-4">
