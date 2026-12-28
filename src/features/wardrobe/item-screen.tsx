@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BackButton } from "@/features/wardrobe/back-button";
+import { ItemMenu } from "@/features/wardrobe/item-menu";
 import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import type { ItemView, MatchView } from "@/features/wardrobe/item-view";
 import { PaletteBar } from "@/features/wardrobe/palette-bar";
@@ -18,8 +19,9 @@ function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
 
   return (
     <div className="flex">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 relative">
         <ItemPhoto id={item.id} alt={item.title} className={HERO_SHAPE} eager />
+        <ItemMenu itemId={item.id} />
       </div>
 
       {shown && (

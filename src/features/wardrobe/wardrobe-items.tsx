@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { DeleteItemButton } from "@/features/wardrobe/delete-item-button";
 import {
   filterByCategory,
   getAvailableCategories,
@@ -73,7 +72,7 @@ export function WardrobeItems({ items }: { items: WardrobeCard[] }) {
 
       <ul className="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
         {visibleItems.map((item, index) => (
-          <li key={item.id} className="space-y-2">
+          <li key={item.id}>
             <Link href={`/wardrobe/${item.id}`} className="block">
               <ItemPhoto
                 id={item.id}
@@ -93,9 +92,6 @@ export function WardrobeItems({ items }: { items: WardrobeCard[] }) {
                 {item.colorName}
               </span>
             </Link>
-
-            {/* Temporary: removed when delete moves to the garment screen. */}
-            <DeleteItemButton itemId={item.id} />
           </li>
         ))}
       </ul>
