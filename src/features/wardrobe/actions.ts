@@ -62,7 +62,7 @@ export async function saveItem(formData: FormData) {
   }
 
   revalidatePath("/wardrobe");
-  return { success: true };
+  return { success: true, id };
 }
 
 export async function deleteItem(itemId: string) {

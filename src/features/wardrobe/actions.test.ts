@@ -36,11 +36,13 @@ describe("saveItem", () => {
   beforeEach(() => vi.resetAllMocks());
 
   it("uploads the image and stores the item with its color", async () => {
-    await expect(saveItem(buildForm())).resolves.toEqual({ success: true });
+    const result = await saveItem(buildForm());
 
     const [key] = mocks.uploadImage.mock.calls[0];
     const [item] = mocks.values.mock.calls[0];
     const [color] = mocks.values.mock.calls[1];
+
+    expect(result).toEqual({ success: true, id: item.id });
 
     expect(key).toBe(`user-1/${item.id}.jpg`);
     expect(item).toMatchObject({
