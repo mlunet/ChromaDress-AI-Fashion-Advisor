@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from "react";
 import { BottomBar, BottomBarLinks } from "@/features/navigation/bottom-bar";
+import { SwipeGestures } from "@/features/navigation/swipe-gestures";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
@@ -8,6 +9,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <Suspense fallback={<BottomBarLinks active={null} />}>
         <BottomBar />
       </Suspense>
+      <SwipeGestures />
     </>
   );
 }
