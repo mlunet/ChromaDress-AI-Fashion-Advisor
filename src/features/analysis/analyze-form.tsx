@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import { type ChangeEvent, useEffect, useState } from "react";
-import { analyzeGarment } from "@/features/analysis/analyze-garment";
+import {
+  analyzeGarment,
+  preloadAnalyzer,
+} from "@/features/analysis/analyze-garment";
 import type {
   AnalyzedPixels,
   WadaColor,
@@ -32,6 +35,10 @@ export function AnalyzeForm() {
   const [pickedColor, setPickedColor] = useState<WadaColor | null>(null);
   const [isLocked, setIsLocked] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    preloadAnalyzer().catch(console.error);
+  }, []);
 
   useEffect(() => {
     if (!file) {
