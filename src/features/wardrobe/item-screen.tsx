@@ -10,17 +10,35 @@ import { PaletteBar } from "@/features/wardrobe/palette-bar";
 const HERO_SHAPE = "h-85 rounded-3xl";
 
 function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
-  return (
-    <div className={`grid gap-2 ${match ? "grid-cols-2" : "grid-cols-1"}`}>
-      <ItemPhoto id={item.id} alt={item.title} className={HERO_SHAPE} eager />
+  // The last selected match stays on screen while its photo closes.
+  const [lastMatch, setLastMatch] = useState(match);
+  if (match && match !== lastMatch) setLastMatch(match);
 
-      {match && (
+  const shown = match ?? lastMatch;
+
+  return (
+    <div className="flex">
+      <div className="min-w-0 flex-1">
+        <ItemPhoto id={item.id} alt={item.title} className={HERO_SHAPE} eager />
+      </div>
+
+      {shown && (
         <Link
-          href={`/wardrobe/${match.id}`}
-          aria-label={`Open ${match.colorName} ${match.category}`}
-          className="rounded-3xl"
+          href={`/wardrobe/${shown.id}`}
+          aria-label={`Open ${shown.colorName} ${shown.category}`}
+          inert={!match}
+          className={`min-w-0 basis-0 overflow-hidden rounded-3xl transition-[flex-grow,margin,opacity] duration-300 ease-out starting:ml-0 starting:grow-0 starting:opacity-0 ${
+            match ? "ml-2 grow opacity-100" : "ml-0 grow-0 opacity-0"
+          }`}
         >
-          <ItemPhoto id={match.id} alt="" className={HERO_SHAPE} eager />
+          {/* The key restarts the fade when another match is selected. */}
+          <ItemPhoto
+            key={shown.id}
+            id={shown.id}
+            alt=""
+            className={`${HERO_SHAPE} animate-fade-in`}
+            eager
+          />
         </Link>
       )}
     </div>
@@ -39,8 +57,8 @@ function MatchCard({
       <ItemPhoto
         id={match.id}
         alt=""
-        className={`aspect-square rounded-[0.875rem] ${
-          selected ? "ring-2 ring-foreground" : ""
+        className={`aspect-square rounded-[0.875rem] ring-2 transition-shadow duration-200 ease-out ${
+          selected ? "ring-foreground" : "ring-transparent"
         }`}
       />
       <span className="mt-1.5 block text-xs text-muted capitalize">
@@ -75,7 +93,9 @@ export function ItemScreen({ view }: { view: ItemView }) {
 
       <PaletteBar blocks={displayedCombination.blocks} />
 
-      <p className="text-sm text-muted">{displayedCombination.explanation}</p>
+      <p aria-live="polite" className="text-sm text-muted">
+        {displayedCombination.explanation}
+      </p>
 
       <section className="space-y-3 pt-3">
         <h2 className="text-[1.1875rem] font-extrabold">Goes well with</h2>
