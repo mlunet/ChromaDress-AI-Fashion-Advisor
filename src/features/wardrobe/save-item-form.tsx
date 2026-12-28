@@ -22,6 +22,7 @@ type Props = {
   detectedHex: string;
   wadaName: string;
   onLockChange: (locked: boolean) => void;
+  onSaved: (itemId: string) => void;
 };
 
 export function SaveItemForm({
@@ -29,6 +30,7 @@ export function SaveItemForm({
   detectedHex,
   wadaName,
   onLockChange,
+  onSaved,
 }: Props) {
   const [category, setCategory] = useState<string | null>(null);
 
@@ -42,7 +44,12 @@ export function SaveItemForm({
       formData.set("wadaName", wadaName);
 
       const result = await saveItem(formData);
-      if (!result.success) onLockChange(false);
+
+      if (!result.success) {
+        onLockChange(false);
+      } else {
+        onSaved(result.id);
+      }
 
       return result;
     } catch (error) {
@@ -83,7 +90,6 @@ export function SaveItemForm({
       </fieldset>
 
       <ScreenFooter>
-        {state?.success && <output className="text-sm">Item saved</output>}
         {state?.error && (
           <p role="alert" className="text-sm">
             {state.error}

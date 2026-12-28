@@ -18,7 +18,7 @@ export async function saveItem(formData: FormData) {
   const parsed = parseNewItem(formData);
 
   if (!parsed.success) {
-    return { success: false, error: "Invalid input" };
+    return { success: false, error: "Invalid input" } as const;
   }
 
   const { image, detectedHex, wadaName, category } = parsed.data;
@@ -58,11 +58,11 @@ export async function saveItem(formData: FormData) {
     return {
       success: false,
       error: "Unable to save item",
-    };
+    } as const;
   }
 
   revalidatePath("/wardrobe");
-  return { success: true, id };
+  return { success: true, id } as const;
 }
 
 export async function deleteItem(itemId: string) {

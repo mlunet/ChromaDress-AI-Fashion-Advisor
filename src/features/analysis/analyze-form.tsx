@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { AnalysisResult } from "@/features/analysis/analysis-result";
 import {
@@ -26,6 +27,8 @@ const SCREEN =
   "mx-auto flex min-h-[calc(100dvh-var(--bottom-bar-height))] w-full max-w-md flex-col px-4";
 
 export function AnalyzeForm() {
+  const router = useRouter();
+
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<AnalyzedPixels | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -97,6 +100,11 @@ export function AnalyzeForm() {
     setPickedColor(null);
     setIsChoosingCategory(false);
     setIsLocked(false);
+  }
+
+  function handleSaved(itemId: string) {
+    handleDiscard();
+    router.push(`/wardrobe/${itemId}`);
   }
 
   function showStep(choosingCategory: boolean) {
@@ -242,6 +250,7 @@ export function AnalyzeForm() {
             detectedHex={result.dominantHex}
             wadaName={selectedColor.name}
             onLockChange={setIsLocked}
+            onSaved={handleSaved}
           />
         </div>
       </div>
