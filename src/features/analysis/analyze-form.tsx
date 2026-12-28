@@ -59,6 +59,8 @@ export function AnalyzeForm() {
     }
   }
 
+  const photoStyle = result ? "button-secondary" : "button-primary";
+
   return (
     <div>
       <div className="flex flex-wrap gap-3">
@@ -66,7 +68,7 @@ export function AnalyzeForm() {
           {
             label: "Take photo",
             capture: "environment" as const,
-            style: "button-primary hidden pointer-coarse:inline-flex",
+            style: `${photoStyle} hidden pointer-coarse:inline-flex`,
           },
           {
             label: "Choose from gallery",
