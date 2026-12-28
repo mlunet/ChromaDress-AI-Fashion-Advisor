@@ -103,7 +103,7 @@ A palette block close to the background color (white in light theme, black in da
 - **Do** keep touch targets at least 44px and show a visible focus ring.
 - **Do** use skeleton shapes while loading, and empty states that say what to do next.
 - **Do** report errors and destructive actions in words, with a confirmation before deleting.
-- **Do** close a sheet or menu when the user taps outside it.
+- **Do** close a sheet or menu when the user taps outside it, and let a sheet be dragged down to close it.
 - **Do** show where the user is in a multi-step flow with a segmented bar and "1 of 2", so the button stays short ("Next").
 - **Do** keep one filled button per screen, for the action that confirms. Navigation is never a filled button.
 

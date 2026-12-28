@@ -81,6 +81,7 @@ export function ItemMenu({ itemId }: { itemId: string }) {
         ref={dialogRef}
         aria-labelledby={titleId}
         className="sheet"
+        data-locked={isPending || undefined}
         onClick={(event) => {
           // The content fills the dialog, so only a tap outside targets it.
           if (event.target === event.currentTarget && !isPending) {
