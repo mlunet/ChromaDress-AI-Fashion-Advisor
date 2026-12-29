@@ -14,8 +14,8 @@ const jeans: EditableItem = {
   name: "Jeans",
   category: "bottom",
   colors: [
-    { position: 1, wadaName: "pink", detectedHex: "#fec1cc" },
-    { position: 0, wadaName: "blue", detectedHex: "#0102fe" },
+    { position: 1, colorName: "pink", detectedHex: "#fec1cc" },
+    { position: 0, colorName: "blue", detectedHex: "#0102fe" },
   ],
 };
 

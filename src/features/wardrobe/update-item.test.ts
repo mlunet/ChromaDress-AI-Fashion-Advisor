@@ -37,7 +37,7 @@ vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 function buildForm(category = "bottom") {
   const form = new FormData();
   form.set("name", "Work trousers");
-  form.set("wadaName", "Hermosa Pink");
+  form.set("colorName", "Hermosa Pink");
   form.set("category", category);
   return form;
 }
@@ -58,7 +58,7 @@ describe("updateItem", () => {
       category: "bottom",
     });
     expect(mocks.set).toHaveBeenCalledWith(itemColors, {
-      wadaName: "Hermosa Pink",
+      colorName: "Hermosa Pink",
     });
   });
 

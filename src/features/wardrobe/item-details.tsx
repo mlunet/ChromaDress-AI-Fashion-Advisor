@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ItemScreen } from "@/features/wardrobe/item-screen";
 import { buildItemView } from "@/features/wardrobe/item-view";
 import { getItemWithSuggestions } from "@/features/wardrobe/queries";
-import colors from "@/lib/color/colors.json";
+import { COLORS } from "@/lib/color/palette";
 
 export async function ItemDetails({ itemId }: { itemId: string }) {
   const data = await getItemWithSuggestions(itemId);
@@ -12,7 +12,7 @@ export async function ItemDetails({ itemId }: { itemId: string }) {
   const view = buildItemView(
     data.item,
     data.suggestions,
-    colors,
+    COLORS,
     data.alsoWorks,
   );
 

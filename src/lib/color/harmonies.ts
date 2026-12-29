@@ -1,4 +1,5 @@
 import { converter } from "culori";
+import extra from "@/lib/color/extra-colors.json";
 import type { PaletteColor } from "@/lib/color/nearest";
 
 /*
@@ -35,6 +36,7 @@ const NEUTRAL_NAMES = new Set([
   "Ivory Buff",
   "Dark Tyrian Blue",
   "Deep Indigo",
+  ...extra.filter((color) => color.neutral).map((color) => color.name),
 ]);
 
 const toLch = converter("lch65");

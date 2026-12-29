@@ -1,13 +1,13 @@
 import { z } from "zod";
-import colors from "@/lib/color/colors.json";
+import { COLORS } from "@/lib/color/palette";
 import { itemCategoryEnum } from "@/lib/db/schema";
 
-const colorNames = colors.map((color) => color.name);
+const colorNames = COLORS.map((color) => color.name);
 
 export const newItemSchema = z.object({
   image: z.file().max(900_000).mime(["image/jpeg"]),
   detectedHex: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-  wadaName: z.enum(colorNames),
+  colorName: z.enum(colorNames),
   category: z.enum(itemCategoryEnum.enumValues),
   name: z
     .string()

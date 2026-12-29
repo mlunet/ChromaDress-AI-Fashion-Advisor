@@ -60,7 +60,7 @@ const CATEGORY_LABELS: Record<Category, string> = {
 };
 
 function getMainColorName(item: MatchableItem): string | undefined {
-  return item.colors.find((color) => color.position === 0)?.wadaName;
+  return item.colors.find((color) => color.position === 0)?.colorName;
 }
 
 const HARMONY_ORDER: Harmony[] = ["tone", "neighbor", "contrast", "neutral"];
@@ -161,7 +161,9 @@ export function buildItemView(
 
   const firstSuggestion = orderedSuggestions[0];
 
-  const combination = firstSuggestion
+  const alsoWorksViews = buildAlsoWorks(itemColor, alsoWorks, palette);
+
+  const wadaCombination = firstSuggestion
     ? buildCombinationView(
         firstSuggestion.combinationId,
         [firstSuggestion.palettePair[0]],
@@ -175,7 +177,13 @@ export function buildItemView(
         palette,
       );
 
-  if (!combination) return null;
+  // Colors added by the app have no Wada combination to start from.
+  const combination = wadaCombination ??
+    alsoWorksViews[0]?.combination ?? {
+      id: null,
+      explanation: "Not one of Wada's colors: it is paired by color rules.",
+      blocks: [{ name: itemColor.name, hex: itemColor.hex, shown: true }],
+    };
 
   const matches: MatchView[] = [];
 
@@ -218,6 +226,6 @@ export function buildItemView(
       : null,
     combination,
     matches,
-    alsoWorks: buildAlsoWorks(itemColor, alsoWorks, palette),
+    alsoWorks: alsoWorksViews,
   };
 }

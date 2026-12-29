@@ -5,7 +5,7 @@ function buildForm(overrides: Record<string, string> = {}) {
   const form = new FormData();
   const fields = {
     name: "Work trousers",
-    wadaName: "Hermosa Pink",
+    colorName: "Hermosa Pink",
     category: "bottom",
     ...overrides,
   };
@@ -19,7 +19,7 @@ describe("parseItemUpdate", () => {
   it("accepts name, color and category", () => {
     expect(parseItemUpdate(buildForm()).data).toEqual({
       name: "Work trousers",
-      wadaName: "Hermosa Pink",
+      colorName: "Hermosa Pink",
       category: "bottom",
     });
   });
@@ -37,7 +37,7 @@ describe("parseItemUpdate", () => {
 
   it.each([
     ["unknown category", { category: "hat" }],
-    ["unknown Wada color", { wadaName: "Not a color" }],
+    ["unknown Wada color", { colorName: "Not a color" }],
     ["name too long", { name: "x".repeat(41) }],
   ])("rejects %s", (_, overrides) => {
     expect(parseItemUpdate(buildForm(overrides)).success).toBe(false);

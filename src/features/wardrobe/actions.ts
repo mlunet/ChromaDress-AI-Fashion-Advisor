@@ -22,7 +22,7 @@ export async function saveItem(formData: FormData) {
     return { success: false, error: "Invalid input" } as const;
   }
 
-  const { image, detectedHex, wadaName, category, name } = parsed.data;
+  const { image, detectedHex, colorName, category, name } = parsed.data;
 
   const id = randomUUID();
   const key = buildImageKey(user.id, id);
@@ -45,7 +45,7 @@ export async function saveItem(formData: FormData) {
         itemId: id,
         position: 0,
         detectedHex,
-        wadaName,
+        colorName,
       });
     });
   } catch (error) {
@@ -120,7 +120,7 @@ export async function updateItem(itemId: string, formData: FormData) {
     return { success: false, error: "Item not found" } as const;
   }
 
-  const { name, category, wadaName } = parsedForm.data;
+  const { name, category, colorName } = parsedForm.data;
 
   try {
     await db.transaction(async (tx) => {
@@ -135,7 +135,7 @@ export async function updateItem(itemId: string, formData: FormData) {
       await tx
         .update(itemColors)
         .set({
-          wadaName,
+          colorName,
         })
         .where(and(eq(itemColors.itemId, itemId), eq(itemColors.position, 0)));
     });

@@ -5,7 +5,7 @@ export type EditableItem = {
   id: string;
   name: string | null;
   category: Category;
-  colors: { position: number; wadaName: string; detectedHex: string }[];
+  colors: { position: number; colorName: string; detectedHex: string }[];
 };
 
 export type EditView<C extends PaletteColor> = {
@@ -25,7 +25,7 @@ export function buildEditView<C extends PaletteColor>(
   if (!mainColor) return null;
 
   const color = palette.find(
-    (paletteColor) => paletteColor.name === mainColor.wadaName,
+    (paletteColor) => paletteColor.name === mainColor.colorName,
   );
 
   if (!color) return null;

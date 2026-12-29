@@ -41,7 +41,7 @@ Emerald and sand: a quiet interface that leaves room for garment photos and Wada
 
 ### Content colors
 
-Wada colors come from `src/lib/color/colors.json` and are never redefined as interface tokens. Text on a Wada color is pure black or pure white, whichever contrasts more; this always reaches at least 4.5:1.
+Content colors come from `src/lib/color/colors.json` (Wada) and `extra-colors.json` (clothing names Wada lacks), and are never redefined as interface tokens. Text on a Wada color is pure black or pure white, whichever contrasts more; this always reaches at least 4.5:1.
 
 ### Named Rules
 

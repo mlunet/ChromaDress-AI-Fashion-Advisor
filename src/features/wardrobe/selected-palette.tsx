@@ -1,13 +1,25 @@
-import type { WadaColor } from "@/features/analysis/analyze-pixels";
 import { PaletteBar } from "@/features/wardrobe/palette-bar";
-import colors from "@/lib/color/colors.json";
 import { getPalettes } from "@/lib/color/combinations";
+import type { GarmentColor } from "@/lib/color/palette";
+import { COLORS } from "@/lib/color/palette";
 
 /* The first palette of a color, with the line that explains it. */
-export function SelectedPalette({ selected }: { selected: WadaColor }) {
-  const [first, ...others] = getPalettes(selected, colors);
+export function SelectedPalette({ selected }: { selected: GarmentColor }) {
+  const [first, ...others] = getPalettes(selected, COLORS);
 
-  if (!first) return null;
+  // Colors added by the app have no Wada combination.
+  if (!first) {
+    return (
+      <div className="space-y-3">
+        <PaletteBar
+          blocks={[{ name: selected.name, hex: selected.hex, shown: true }]}
+        />
+        <p aria-live="polite" className="text-sm text-muted">
+          Not one of Wada's colors: it is paired by color rules.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">

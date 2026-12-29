@@ -1,7 +1,7 @@
 import { newItemSchema } from "@/features/wardrobe/new-items";
 
 const updateItemSchema = newItemSchema.pick({
-  wadaName: true,
+  colorName: true,
   category: true,
   name: true,
 });

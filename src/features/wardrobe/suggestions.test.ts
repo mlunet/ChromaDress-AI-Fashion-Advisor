@@ -15,9 +15,9 @@ const palette = [
 function item(
   id: string,
   category: MatchableItem["category"],
-  wadaName: string,
+  colorName: string,
 ): MatchableItem {
-  return { id, category, colors: [{ position: 0, wadaName }] };
+  return { id, category, colors: [{ position: 0, colorName }] };
 }
 
 const pinkTop = item("top", "top", "pink");
@@ -90,8 +90,8 @@ describe("getSuggestions", () => {
       id: "two-colors",
       category: "bottom",
       colors: [
-        { position: 1, wadaName: "blue" },
-        { position: 0, wadaName: "far blue" },
+        { position: 1, colorName: "blue" },
+        { position: 0, colorName: "far blue" },
       ],
     };
 

@@ -12,10 +12,10 @@ const palette = [
 function item(
   id: string,
   category: NamedItem["category"],
-  wadaName: string,
+  colorName: string,
   name: string | null = null,
 ): NamedItem {
-  return { id, category, name, colors: [{ position: 0, wadaName }] };
+  return { id, category, name, colors: [{ position: 0, colorName }] };
 }
 
 function suggestion(
@@ -184,5 +184,15 @@ describe("buildItemView", () => {
     ]);
 
     expect(view?.alsoWorks.map((m) => m.id)).toEqual(["b2", "b1", "s"]);
+  });
+
+  it("still shows a garment whose color has no Wada combination", () => {
+    const top = item("t", "top", "near blue");
+
+    expect(buildItemView(top, [], palette)?.combination).toEqual({
+      id: null,
+      explanation: "Not one of Wada's colors: it is paired by color rules.",
+      blocks: [{ name: "near blue", hex: "#2858c4", shown: true }],
+    });
   });
 });

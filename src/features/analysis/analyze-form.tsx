@@ -8,10 +8,7 @@ import {
   analyzeGarment,
   preloadAnalyzer,
 } from "@/features/analysis/analyze-garment";
-import type {
-  AnalyzedPixels,
-  WadaColor,
-} from "@/features/analysis/analyze-pixels";
+import type { AnalyzedPixels } from "@/features/analysis/analyze-pixels";
 import { createRunTracker } from "@/features/analysis/run-tracker";
 import {
   HeaderButton,
@@ -21,6 +18,7 @@ import {
   StepBar,
 } from "@/features/analysis/screen-parts";
 import { SaveItemForm } from "@/features/wardrobe/save-item-form";
+import type { GarmentColor } from "@/lib/color/palette";
 
 /* Fills the space above the bottom bar, so that footers sit at the bottom. */
 const SCREEN =
@@ -33,7 +31,7 @@ export function AnalyzeForm() {
   const [result, setResult] = useState<AnalyzedPixels | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [pickedColor, setPickedColor] = useState<WadaColor | null>(null);
+  const [pickedColor, setPickedColor] = useState<GarmentColor | null>(null);
   const [isChoosingCategory, setIsChoosingCategory] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -252,7 +250,7 @@ export function AnalyzeForm() {
           <SaveItemForm
             file={file}
             detectedHex={result.dominantHex}
-            wadaName={selectedColor.name}
+            colorName={selectedColor.name}
             category={category}
             onCategoryChange={setCategory}
             name={name}

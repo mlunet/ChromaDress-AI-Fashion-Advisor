@@ -15,6 +15,13 @@
       "when": 1798542338148,
       "tag": "0001_volatile_reaper",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798563843563,
+      "tag": "0002_rename_color_name",
+      "breakpoints": true
     }
   ]
 }
