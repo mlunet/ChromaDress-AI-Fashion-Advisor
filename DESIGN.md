@@ -99,6 +99,10 @@ Flat. No shadows. Depth comes from the surface color against the background.
 
 A palette block close to the background color (white in light theme, black in dark) keeps a thin outline so its edge stays visible.
 
+## App icon
+
+A fan of four swatches in Wada combination 320 (Sulpher Yellow, Light Glaucous Blue, Oil Green, Coral Red) on the dark background `#0b1d1b`. It is the same in both themes, and so is the splash screen. The drawing stays inside the maskable safe zone (a circle 80% of the width). Source: `docs/icon.svg`; the PNGs in `public/icons` and `src/app/favicon.ico` are rendered from it, the favicon with rounded corners and a larger fan.
+
 ## Do's and Don'ts
 
 ### Do:
