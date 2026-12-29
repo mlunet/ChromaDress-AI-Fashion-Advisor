@@ -7,9 +7,10 @@ Photograph a garment, find its color in Sanzo Wada's dictionary, and see which c
 **Live app:** https://chroma-dress-ai-fashion-advisor.vercel.app (personal project, accounts are by invitation)
 
 <p>
-  <img src="docs/screenshots/wardrobe.png" alt="Wardrobe: a grid of saved garments with category filters" width="240">
-  <img src="docs/screenshots/item.png" alt="Garment screen: photo, color palette and matching garments" width="240">
-  <img src="docs/screenshots/analysis.png" alt="Analysis result: detected color and its palettes" width="240">
+  <img src="docs/screenshots/wardrobe.png" alt="Wardrobe: a grid of saved garments with category filters" width="200">
+  <img src="docs/screenshots/analysis.png" alt="Analysis result: detected color and its palettes" width="200">
+  <img src="docs/screenshots/item.png" alt="Garment screen: a top next to a matching garment, with their Wada combination" width="200">
+  <img src="docs/screenshots/matches.png" alt="Suggestions: Wada matches, rule-based matches and colors to try" width="200">
 </p>
 
 ## Features
@@ -144,6 +145,7 @@ This is a rewrite. The first version (Angular, Spring Boot and Python services) 
 - Colors and combinations: Sanzo Wada, *A Dictionary of Colour Combinations* (Seigensha).
 - Dataset: [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT), based on the data first compiled by Dain M. Blodorn Kim for [sanzo-wada](https://github.com/dblodorn/sanzo-wada).
 - Background removal model: [U²-Net](https://github.com/xuebinqin/U-2-Net) by Xuebin Qin et al. (Apache-2.0).
+- Garment photos in the screenshots: [Pexels](https://www.pexels.com) and [Unsplash](https://unsplash.com).
 
 ## License
 
