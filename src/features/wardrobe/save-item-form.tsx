@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useId } from "react";
 import { ScreenFooter } from "@/features/analysis/screen-parts";
 import { saveItem } from "@/features/wardrobe/actions";
 import type { itemCategoryEnum } from "@/lib/db/schema";
@@ -21,6 +21,10 @@ type Props = {
   file: File;
   detectedHex: string;
   wadaName: string;
+  category: string | null;
+  onCategoryChange: (category: string | null) => void;
+  name: string;
+  onNameChange: (name: string) => void;
   onLockChange: (locked: boolean) => void;
   onSaved: (itemId: string) => void;
 };
@@ -29,11 +33,15 @@ export function SaveItemForm({
   file,
   detectedHex,
   wadaName,
+  category,
+  onCategoryChange,
+  name,
+  onNameChange,
   onLockChange,
   onSaved,
 }: Props) {
-  const [category, setCategory] = useState<string | null>(null);
-
+  const nameId = useId();
+  const hintId = useId();
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -78,9 +86,8 @@ export function SaveItemForm({
               type="radio"
               name="category"
               value={value}
-              // defaultChecked keeps the choice when React resets the form.
               defaultChecked={category === value}
-              onChange={() => setCategory(value)}
+              onChange={() => onCategoryChange(value)}
               required
               className="sr-only"
             />
@@ -88,6 +95,35 @@ export function SaveItemForm({
           </label>
         ))}
       </fieldset>
+
+      <div className="flex flex-col gap-1.5 pb-4">
+        <label htmlFor={nameId} className="text-[1.1875rem] font-extrabold">
+          Name
+        </label>
+        <p id={hintId} className="text-[0.8125rem] text-muted">
+          Optional. Shown as the title.
+        </p>
+        <input
+          id={nameId}
+          name="name"
+          type="text"
+          maxLength={40}
+          autoComplete="off"
+          enterKeyHint="done"
+          placeholder="e.g. Work trousers"
+          aria-describedby={hintId}
+          defaultValue={name}
+          onChange={(event) => onNameChange(event.target.value)}
+          onKeyDown={(event) => {
+            // "Done" on the phone keyboard closes it instead of saving.
+            if (event.key === "Enter") {
+              event.preventDefault();
+              event.currentTarget.blur();
+            }
+          }}
+          className="field"
+        />
+      </div>
 
       <ScreenFooter>
         {state?.error && (
