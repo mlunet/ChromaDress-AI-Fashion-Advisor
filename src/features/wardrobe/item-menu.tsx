@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
 import { deleteItem } from "@/features/wardrobe/actions";
@@ -53,6 +54,28 @@ export function ItemMenu({ itemId }: { itemId: string }) {
         popover="auto"
         className="m-auto min-w-52 rounded-[1.25rem] border border-foreground/15 bg-background p-1 text-foreground [position-anchor:--item-menu] supports-[position-area:bottom]:inset-auto supports-[position-area:bottom]:m-0 supports-[position-area:bottom]:mt-2 supports-[position-area:bottom]:[position-area:bottom_span-left]"
       >
+        <Link
+          href={`/wardrobe/${itemId}/edit`}
+          // The hidden page stays in the DOM: close the menu before leaving.
+          onClick={(event) =>
+            event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()
+          }
+          className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3.5 text-[0.9375rem] font-medium"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+          </svg>
+          Edit
+        </Link>
         <button
           type="button"
           popoverTarget={menuId}
