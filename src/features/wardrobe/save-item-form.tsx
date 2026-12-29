@@ -1,15 +1,16 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { ScreenFooter } from "@/features/analysis/screen-parts";
 import { saveItem } from "@/features/wardrobe/actions";
+import { NameField } from "@/features/wardrobe/name-field";
 import type { itemCategoryEnum } from "@/lib/db/schema";
 import { resizeImage } from "@/lib/image/resize";
 
 type Category = (typeof itemCategoryEnum.enumValues)[number];
 type SaveState = Awaited<ReturnType<typeof saveItem>> | null;
 
-const CATEGORY_LABELS: Record<Category, string> = {
+export const CATEGORY_LABELS: Record<Category, string> = {
   top: "Top",
   bottom: "Bottom",
   dress: "Dress",
@@ -21,6 +22,10 @@ type Props = {
   file: File;
   detectedHex: string;
   wadaName: string;
+  category: string | null;
+  onCategoryChange: (category: string | null) => void;
+  name: string;
+  onNameChange: (name: string) => void;
   onLockChange: (locked: boolean) => void;
   onSaved: (itemId: string) => void;
 };
@@ -29,11 +34,13 @@ export function SaveItemForm({
   file,
   detectedHex,
   wadaName,
+  category,
+  onCategoryChange,
+  name,
+  onNameChange,
   onLockChange,
   onSaved,
 }: Props) {
-  const [category, setCategory] = useState<string | null>(null);
-
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -78,9 +85,8 @@ export function SaveItemForm({
               type="radio"
               name="category"
               value={value}
-              // defaultChecked keeps the choice when React resets the form.
               defaultChecked={category === value}
-              onChange={() => setCategory(value)}
+              onChange={() => onCategoryChange(value)}
               required
               className="sr-only"
             />
@@ -88,6 +94,10 @@ export function SaveItemForm({
           </label>
         ))}
       </fieldset>
+
+      <div className="pb-4">
+        <NameField value={name} onChange={onNameChange} />
+      </div>
 
       <ScreenFooter>
         {state?.error && (

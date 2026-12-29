@@ -38,6 +38,8 @@ export function AnalyzeForm() {
   const [isLocked, setIsLocked] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [tracker] = useState(createRunTracker);
+  const [category, setCategory] = useState<string | null>(null);
+  const [name, setName] = useState("");
 
   useEffect(() => {
     preloadAnalyzer().catch(console.error);
@@ -100,6 +102,8 @@ export function AnalyzeForm() {
     setPickedColor(null);
     setIsChoosingCategory(false);
     setIsLocked(false);
+    setCategory(null);
+    setName("");
   }
 
   function handleSaved(itemId: string) {
@@ -249,6 +253,10 @@ export function AnalyzeForm() {
             file={file}
             detectedHex={result.dominantHex}
             wadaName={selectedColor.name}
+            category={category}
+            onCategoryChange={setCategory}
+            name={name}
+            onNameChange={setName}
             onLockChange={setIsLocked}
             onSaved={handleSaved}
           />

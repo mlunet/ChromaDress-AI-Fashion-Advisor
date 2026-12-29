@@ -11,6 +11,7 @@ import type { Category } from "@/features/wardrobe/suggestions";
 
 export type WardrobeCard = {
   id: string;
+  name: string | null;
   category: Category;
   colorName: string;
   hex: string | undefined;
@@ -80,8 +81,10 @@ export function WardrobeItems({ items }: { items: WardrobeCard[] }) {
                 eager={index < 4}
                 className="aspect-4/5 rounded-[0.875rem]"
               />
-              <span className="mt-1.5 block text-xs text-muted capitalize">
-                {item.category}
+              <span
+                className={`mt-1.5 block text-xs wrap-break-word text-muted ${item.name ? "" : "capitalize"}`}
+              >
+                {item.name ?? item.category}
               </span>
               <span className="flex items-start gap-1.5 text-sm font-extrabold">
                 <span

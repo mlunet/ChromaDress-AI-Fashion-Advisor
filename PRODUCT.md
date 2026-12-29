@@ -33,14 +33,16 @@ Suggestions come from the user's own garments, matched through the color combina
 - A garment is photographed with the camera or chosen from the gallery.
 - The user confirms or corrects the detected color, picks a category and saves.
 - From a saved garment the user sees matches grouped by category.
+- From a saved garment the user can also edit its name, color and category.
 
 ## Capabilities and Constraints
 
 Available today:
 - Photo analysis in the browser, with background removal
-- Detected color mapped to a Wada color, which the user can change before saving
+- Detected color mapped to a Wada color, which the user can change before or after saving
+- Private wardrobe: save, browse, edit, delete
+- Optional name for each garment
 - Palettes for the selected color
-- Private wardrobe: save, browse, delete
 - Matches between saved garments
 - Sign-in only; there is no public sign-up
 
@@ -51,7 +53,6 @@ Terminology:
 
 Current limits:
 - One color per garment
-- A saved garment's color cannot be changed
 - Neutrals are poorly served (White has a single combination)
 - Matches appear only for saved garments
 

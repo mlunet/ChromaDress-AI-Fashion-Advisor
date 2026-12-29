@@ -18,8 +18,13 @@ export type CombinationView = {
   blocks: PaletteBlock[];
 };
 
+export type NamedItem = MatchableItem & {
+  name: string | null;
+};
+
 export type MatchView = {
   id: string;
+  name: string | null;
   category: Category;
   colorName: string;
   combination: CombinationView;
@@ -29,6 +34,7 @@ export type ItemView = {
   id: string;
   category: Category;
   title: string;
+  subtitle: string | null;
   combination: CombinationView;
   matches: MatchView[];
 };
@@ -72,8 +78,8 @@ function buildCombinationView(
 }
 
 export function buildItemView(
-  item: MatchableItem,
-  suggestions: Suggestion<MatchableItem>[],
+  item: NamedItem,
+  suggestions: Suggestion<NamedItem>[],
   palette: PaletteColorWithCombinations[],
 ): ItemView | null {
   const itemColorName = getMainColorName(item);
@@ -139,6 +145,7 @@ export function buildItemView(
 
     matches.push({
       id: matchedItem.id,
+      name: matchedItem.name,
       category: matchedItem.category,
       colorName: matchedColor.name,
       combination: matchCombination,
@@ -148,7 +155,10 @@ export function buildItemView(
   return {
     id: item.id,
     category: item.category,
-    title: `${itemColor.name} ${CATEGORY_LABELS[item.category]}`,
+    title: item.name ?? `${itemColor.name} ${CATEGORY_LABELS[item.category]}`,
+    subtitle: item.name
+      ? `${itemColor.name} ${CATEGORY_LABELS[item.category]}`
+      : null,
     combination,
     matches,
   };

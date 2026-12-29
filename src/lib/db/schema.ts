@@ -25,6 +25,7 @@ export const items = pgTable(
     userId: text("user_id").notNull(),
     imageKey: text("image_key").notNull(),
     category: itemCategoryEnum("category").notNull(),
+    name: text("name"),
     createdAt: timestamp("created_at", {
       withTimezone: true,
     })

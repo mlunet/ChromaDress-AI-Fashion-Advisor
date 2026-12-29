@@ -27,7 +27,7 @@ function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
       {shown && (
         <Link
           href={`/wardrobe/${shown.id}`}
-          aria-label={`Open ${shown.colorName} ${shown.category}`}
+          aria-label={`Open ${shown.name ?? `${shown.colorName} ${shown.category}`}`}
           inert={!match}
           className={`min-w-0 basis-0 overflow-hidden rounded-3xl transition-[flex-grow,margin,opacity] duration-300 ease-out starting:ml-0 starting:grow-0 starting:opacity-0 ${
             match ? "ml-2 grow opacity-100" : "ml-0 grow-0 opacity-0"
@@ -63,8 +63,10 @@ function MatchCard({
           selected ? "ring-foreground" : "ring-transparent"
         }`}
       />
-      <span className="mt-1.5 block text-xs text-muted capitalize">
-        {match.category}
+      <span
+        className={`mt-1.5 block text-xs wrap-break-word text-muted ${match.name ? "" : "capitalize"}`}
+      >
+        {match.name ?? match.category}
       </span>
       <span className="block text-sm font-extrabold">{match.colorName}</span>
     </span>
@@ -88,7 +90,14 @@ export function ItemScreen({ view }: { view: ItemView }) {
     <div className="space-y-3">
       <header className="flex items-center gap-3">
         <BackButton />
-        <h1 className="text-[1.0625rem] font-extrabold">{view.title}</h1>
+        <div className="min-w-0">
+          <h1 className="text-[1.0625rem] font-extrabold wrap-break-word">
+            {view.title}
+          </h1>
+          {view.subtitle && (
+            <p className="text-xs text-muted">{view.subtitle}</p>
+          )}
+        </div>
       </header>
 
       <ItemHero item={view} match={selectedMatch} />
