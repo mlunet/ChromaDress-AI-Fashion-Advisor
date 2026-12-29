@@ -49,9 +49,11 @@ function ItemHero({ item, match }: { item: ItemView; match?: MatchView }) {
 
 function MatchCard({
   match,
+  reason,
   selected = false,
 }: {
   match: MatchView;
+  reason?: string;
   selected?: boolean;
 }) {
   return (
@@ -69,21 +71,75 @@ function MatchCard({
         {match.name ?? match.category}
       </span>
       <span className="block text-sm font-extrabold">{match.colorName}</span>
+      {reason && <span className="block text-xs text-muted">{reason}</span>}
     </span>
   );
+}
+
+function MatchGrid({
+  title,
+  matches,
+  selectedId,
+  onSelect,
+}: {
+  title: string;
+  matches: (MatchView & { reason?: string })[];
+  selectedId: string | null;
+  onSelect: (matchId: string) => void;
+}) {
+  return (
+    <section className="space-y-3 pt-3">
+      <h2 className="text-[1.1875rem] font-extrabold">{title}</h2>
+
+      <ul className="grid grid-cols-2 gap-x-2 gap-y-4">
+        {matches.map((match) => {
+          const selected = match.id === selectedId;
+
+          return (
+            <li key={match.id}>
+              <button
+                type="button"
+                className="block w-full cursor-pointer rounded-[0.875rem]"
+                onClick={() => onSelect(match.id)}
+                aria-pressed={selected}
+              >
+                <MatchCard
+                  match={match}
+                  reason={match.reason}
+                  selected={selected}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/* The two photos are at the top: bring them into view. */
+function scrollToPhotos() {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
 }
 
 export function ItemScreen({ view }: { view: ItemView }) {
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
 
-  const { combination, matches } = view;
+  const { combination, matches, alsoWorks } = view;
 
-  const selectedMatch = matches.find((match) => match.id === selectedMatchId);
+  const selectedMatch = [...matches, ...alsoWorks].find(
+    (match) => match.id === selectedMatchId,
+  );
 
   const displayedCombination = selectedMatch?.combination ?? combination;
 
   function handleMatchClick(matchId: string) {
-    setSelectedMatchId((current) => (current === matchId ? null : matchId));
+    const selecting = matchId !== selectedMatchId;
+
+    setSelectedMatchId(selecting ? matchId : null);
+    if (selecting) scrollToPhotos();
   }
 
   return (
@@ -108,37 +164,32 @@ export function ItemScreen({ view }: { view: ItemView }) {
         {displayedCombination.explanation}
       </p>
 
-      <section className="space-y-3 pt-3">
-        <h2 className="text-[1.1875rem] font-extrabold">Goes well with</h2>
+      {matches.length > 0 && (
+        <MatchGrid
+          title="Goes well with"
+          matches={matches}
+          selectedId={selectedMatchId}
+          onSelect={handleMatchClick}
+        />
+      )}
 
-        {matches.length === 0 ? (
-          <p className="text-sm text-muted">
-            Nothing in your wardrobe matches yet.{" "}
-            <Link href="/analyze" className="text-foreground underline">
-              Add another garment
-            </Link>
-          </p>
-        ) : (
-          <ul className="grid grid-cols-2 gap-x-2 gap-y-4">
-            {matches.map((match) => {
-              const selected = match.id === selectedMatchId;
+      {alsoWorks.length > 0 && (
+        <MatchGrid
+          title="Also works"
+          matches={alsoWorks}
+          selectedId={selectedMatchId}
+          onSelect={handleMatchClick}
+        />
+      )}
 
-              return (
-                <li key={match.id}>
-                  <button
-                    type="button"
-                    className="block w-full cursor-pointer rounded-[0.875rem]"
-                    onClick={() => handleMatchClick(match.id)}
-                    aria-pressed={selected}
-                  >
-                    <MatchCard match={match} selected={selected} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+      {matches.length === 0 && alsoWorks.length === 0 && (
+        <p className="pt-3 text-sm text-muted">
+          Nothing in your wardrobe matches yet.{" "}
+          <Link href="/analyze" className="text-foreground underline">
+            Add another garment
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

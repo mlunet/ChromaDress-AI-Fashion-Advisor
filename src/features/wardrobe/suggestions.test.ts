@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getAlsoWorks,
   getSuggestions,
   type MatchableItem,
 } from "@/features/wardrobe/suggestions";
@@ -107,5 +108,40 @@ describe("getSuggestions", () => {
 
     expect(getSuggestions(pinkTop, [noColor, unknown], palette)).toEqual([]);
     expect(getSuggestions(noColor, [pinkTop], palette)).toEqual([]);
+  });
+});
+
+describe("getAlsoWorks", () => {
+  const colors = [
+    { name: "pink", hex: "#f9c1ce", combinations: [1] },
+    { name: "blue", hex: "#2050c0", combinations: [1] },
+    { name: "Ecru", hex: "#c2ae93", combinations: [] },
+  ];
+  const ecruBottom = item("ecru", "bottom", "Ecru");
+
+  it("suggests what a rule pairs and Wada does not", () => {
+    const suggestions = getSuggestions(pinkTop, [ecruBottom], colors);
+
+    expect(suggestions).toEqual([]);
+    expect(getAlsoWorks(pinkTop, [ecruBottom], colors, suggestions)).toEqual([
+      { item: ecruBottom, harmony: "neutral" },
+    ]);
+  });
+
+  it("leaves out the garments Wada already suggests", () => {
+    const wardrobe = [blueBottom, ecruBottom];
+    const suggestions = getSuggestions(pinkTop, wardrobe, colors);
+
+    expect(
+      getAlsoWorks(pinkTop, wardrobe, colors, suggestions).map(
+        ({ item }) => item.id,
+      ),
+    ).toEqual(["ecru"]);
+  });
+
+  it("skips incompatible categories and the garment itself", () => {
+    const ecruTop = item("other", "top", "Ecru");
+
+    expect(getAlsoWorks(pinkTop, [pinkTop, ecruTop], colors, [])).toEqual([]);
   });
 });

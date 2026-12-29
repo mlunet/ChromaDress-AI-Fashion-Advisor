@@ -55,6 +55,7 @@ describe("buildItemView", () => {
         ],
       },
       matches: [],
+      alsoWorks: [],
     });
   });
 
@@ -143,5 +144,45 @@ describe("buildItemView", () => {
     expect(buildItemView(pinkTop, [found], palette)?.matches[0].name).toBe(
       "Jeans",
     );
+  });
+
+  it("describes what else works with a two-color pair", () => {
+    const bottom = item("b", "bottom", "Ecru");
+    const colors = [
+      ...palette,
+      { name: "Ecru", hex: "#c2ae93", combinations: [] },
+    ];
+
+    const view = buildItemView(pinkTop, [], colors, [
+      { item: bottom, harmony: "neutral" },
+    ]);
+
+    expect(view?.alsoWorks).toEqual([
+      {
+        id: "b",
+        name: null,
+        category: "bottom",
+        colorName: "Ecru",
+        reason: "Neutral",
+        combination: {
+          id: null,
+          explanation: "Ecru is a neutral: it goes with most colors.",
+          blocks: [
+            { ...pink, shown: true },
+            { name: "Ecru", hex: "#c2ae93", shown: true },
+          ],
+        },
+      },
+    ]);
+  });
+
+  it("orders what else works by category, then by kind", () => {
+    const view = buildItemView(pinkTop, [], palette, [
+      { item: item("s", "shoes", "green"), harmony: "tone" },
+      { item: item("b1", "bottom", "blue"), harmony: "neutral" },
+      { item: item("b2", "bottom", "green"), harmony: "tone" },
+    ]);
+
+    expect(view?.alsoWorks.map((m) => m.id)).toEqual(["b2", "b1", "s"]);
   });
 });

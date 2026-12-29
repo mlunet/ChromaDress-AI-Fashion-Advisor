@@ -1,9 +1,15 @@
 import type {
+  AlsoWorks,
   Category,
   MatchableItem,
   Suggestion,
 } from "@/features/wardrobe/suggestions";
 import type { PaletteColorWithCombinations } from "@/lib/color/combinations";
+import {
+  explainHarmony,
+  type Harmony,
+  harmonyLabel,
+} from "@/lib/color/harmonies";
 import { itemCategoryEnum } from "@/lib/db/schema";
 
 export type PaletteBlock = {
@@ -13,7 +19,8 @@ export type PaletteBlock = {
 };
 
 export type CombinationView = {
-  id: number;
+  /* Null when the pair does not come from a Wada combination. */
+  id: number | null;
   explanation: string;
   blocks: PaletteBlock[];
 };
@@ -30,6 +37,10 @@ export type MatchView = {
   combination: CombinationView;
 };
 
+export type AlsoWorksView = MatchView & {
+  reason: string;
+};
+
 export type ItemView = {
   id: string;
   category: Category;
@@ -37,6 +48,7 @@ export type ItemView = {
   subtitle: string | null;
   combination: CombinationView;
   matches: MatchView[];
+  alsoWorks: AlsoWorksView[];
 };
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -49,6 +61,56 @@ const CATEGORY_LABELS: Record<Category, string> = {
 
 function getMainColorName(item: MatchableItem): string | undefined {
   return item.colors.find((color) => color.position === 0)?.wadaName;
+}
+
+const HARMONY_ORDER: Harmony[] = ["tone", "neighbor", "contrast", "neutral"];
+
+function categoryIndex(category: Category): number {
+  return itemCategoryEnum.enumValues.indexOf(category);
+}
+
+function buildHarmonyView(
+  harmony: Harmony,
+  own: PaletteColorWithCombinations,
+  other: PaletteColorWithCombinations,
+): CombinationView {
+  const colors = own.name === other.name ? [own] : [own, other];
+
+  return {
+    id: null,
+    explanation: explainHarmony(harmony, own, other),
+    blocks: colors.map(({ name, hex }) => ({ name, hex, shown: true })),
+  };
+}
+
+function buildAlsoWorks(
+  own: PaletteColorWithCombinations,
+  alsoWorks: AlsoWorks<NamedItem>[],
+  palette: PaletteColorWithCombinations[],
+): AlsoWorksView[] {
+  const ordered = [...alsoWorks].sort(
+    (a, b) =>
+      categoryIndex(a.item.category) - categoryIndex(b.item.category) ||
+      HARMONY_ORDER.indexOf(a.harmony) - HARMONY_ORDER.indexOf(b.harmony),
+  );
+
+  return ordered.flatMap(({ item, harmony }): AlsoWorksView[] => {
+    const name = getMainColorName(item);
+    const color = palette.find((candidate) => candidate.name === name);
+
+    if (!color) return [];
+
+    return [
+      {
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        colorName: color.name,
+        reason: harmonyLabel(harmony, color),
+        combination: buildHarmonyView(harmony, own, color),
+      },
+    ];
+  });
 }
 
 function buildCombinationView(
@@ -81,6 +143,7 @@ export function buildItemView(
   item: NamedItem,
   suggestions: Suggestion<NamedItem>[],
   palette: PaletteColorWithCombinations[],
+  alsoWorks: AlsoWorks<NamedItem>[] = [],
 ): ItemView | null {
   const itemColorName = getMainColorName(item);
 
@@ -90,17 +153,11 @@ export function buildItemView(
 
   if (!itemColor) return null;
 
-  const categoryOrder = new Map(
-    itemCategoryEnum.enumValues.map((category, index) => [category, index]),
+  const orderedSuggestions = [...suggestions].sort(
+    (a, b) =>
+      categoryIndex(a.item.category) - categoryIndex(b.item.category) ||
+      a.distance - b.distance,
   );
-
-  const orderedSuggestions = [...suggestions].sort((a, b) => {
-    const categoryDifference =
-      (categoryOrder.get(a.item.category) ?? Infinity) -
-      (categoryOrder.get(b.item.category) ?? Infinity);
-
-    return categoryDifference || a.distance - b.distance;
-  });
 
   const firstSuggestion = orderedSuggestions[0];
 
@@ -161,5 +218,6 @@ export function buildItemView(
       : null,
     combination,
     matches,
+    alsoWorks: buildAlsoWorks(itemColor, alsoWorks, palette),
   };
 }

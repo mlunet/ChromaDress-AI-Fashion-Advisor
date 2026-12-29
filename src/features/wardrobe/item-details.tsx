@@ -9,7 +9,12 @@ export async function ItemDetails({ itemId }: { itemId: string }) {
 
   if (!data) notFound();
 
-  const view = buildItemView(data.item, data.suggestions, colors);
+  const view = buildItemView(
+    data.item,
+    data.suggestions,
+    colors,
+    data.alsoWorks,
+  );
 
   if (!view) notFound();
 
