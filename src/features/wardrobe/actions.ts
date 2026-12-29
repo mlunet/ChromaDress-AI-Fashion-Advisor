@@ -5,6 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { RedirectType, redirect } from "next/navigation";
 import { z } from "zod";
+import { parseItemUpdate } from "@/features/wardrobe/item-update";
 import { parseNewItem } from "@/features/wardrobe/new-items";
 import { getItem } from "@/features/wardrobe/queries";
 import { requireUser } from "@/lib/auth/require-user";
@@ -21,7 +22,7 @@ export async function saveItem(formData: FormData) {
     return { success: false, error: "Invalid input" } as const;
   }
 
-  const { image, detectedHex, wadaName, category } = parsed.data;
+  const { image, detectedHex, wadaName, category, name } = parsed.data;
 
   const id = randomUUID();
   const key = buildImageKey(user.id, id);
@@ -37,6 +38,7 @@ export async function saveItem(formData: FormData) {
         userId: user.id,
         category,
         imageKey: key,
+        name,
       });
 
       await tx.insert(itemColors).values({
@@ -96,4 +98,58 @@ export async function deleteItem(itemId: string) {
 
   revalidatePath("/wardrobe");
   redirect("/wardrobe", RedirectType.replace);
+}
+
+export async function updateItem(itemId: string, formData: FormData) {
+  const user = await requireUser();
+
+  const parsedId = z.uuid().safeParse(itemId);
+  const parsedForm = parseItemUpdate(formData);
+
+  if (!parsedId.success) {
+    return { success: false, error: "Invalid item ID" } as const;
+  }
+
+  if (!parsedForm.success) {
+    return { success: false, error: "Invalid input" } as const;
+  }
+
+  const item = await getItem(itemId);
+
+  if (!item) {
+    return { success: false, error: "Item not found" } as const;
+  }
+
+  const { name, category, wadaName } = parsedForm.data;
+
+  try {
+    await db.transaction(async (tx) => {
+      await tx
+        .update(items)
+        .set({
+          name,
+          category,
+        })
+        .where(and(eq(items.id, itemId), eq(items.userId, user.id)));
+
+      await tx
+        .update(itemColors)
+        .set({
+          wadaName,
+        })
+        .where(and(eq(itemColors.itemId, itemId), eq(itemColors.position, 0)));
+    });
+  } catch (error) {
+    console.error("Failed to update item", error);
+
+    return {
+      success: false,
+      error: "Unable to save changes. Please try again.",
+    } as const;
+  }
+
+  revalidatePath("/wardrobe");
+  revalidatePath(`/wardrobe/${itemId}`);
+
+  return { success: true } as const;
 }

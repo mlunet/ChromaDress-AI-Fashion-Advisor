@@ -75,4 +75,13 @@ describe("saveItem", () => {
       mocks.uploadImage.mock.calls[0][0],
     );
   });
+
+  it("stores the trimmed name", async () => {
+    const form = buildForm();
+    form.set("name", "  Work shirt ");
+
+    await saveItem(form);
+
+    expect(mocks.values.mock.calls[0][0]).toMatchObject({ name: "Work shirt" });
+  });
 });
