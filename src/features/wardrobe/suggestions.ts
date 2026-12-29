@@ -1,4 +1,5 @@
 import type { PaletteColorWithCombinations } from "@/lib/color/combinations";
+import { findHarmony, type Harmony } from "@/lib/color/harmonies";
 import { findColorMatch } from "@/lib/color/match";
 import type { itemCategoryEnum } from "@/lib/db/schema";
 
@@ -17,7 +18,7 @@ export type Suggestion<T> = {
   combinationId: number;
 };
 
-const compatibleCategories: Record<Category, Category[]> = {
+export const compatibleCategories: Record<Category, Category[]> = {
   top: ["bottom", "outerwear", "shoes"],
   bottom: ["top", "outerwear", "shoes"],
   dress: ["outerwear", "shoes"],
@@ -25,19 +26,26 @@ const compatibleCategories: Record<Category, Category[]> = {
   shoes: ["top", "bottom", "dress", "outerwear"],
 };
 
+export type AlsoWorks<T> = {
+  item: T;
+  harmony: Harmony;
+};
+
+function findMainColor(
+  item: MatchableItem,
+  palette: PaletteColorWithCombinations[],
+): PaletteColorWithCombinations | undefined {
+  const name = item.colors.find((color) => color.position === 0)?.wadaName;
+
+  return palette.find((color) => color.name === name);
+}
+
 export function getSuggestions<T extends MatchableItem>(
   target: T,
   items: T[],
   palette: PaletteColorWithCombinations[],
 ): Suggestion<T>[] {
-  const colorByName = new Map(palette.map((color) => [color.name, color]));
-
-  function getMainColor(item: MatchableItem) {
-    const name = item.colors.find((color) => color.position === 0)?.wadaName;
-    return name ? colorByName.get(name) : undefined;
-  }
-
-  const targetColor = getMainColor(target);
+  const targetColor = findMainColor(target, palette);
 
   if (!targetColor) return [];
 
@@ -47,7 +55,7 @@ export function getSuggestions<T extends MatchableItem>(
         return [];
       }
 
-      const itemColor = getMainColor(item);
+      const itemColor = findMainColor(item, palette);
 
       if (!itemColor) return [];
 
@@ -79,4 +87,32 @@ export function getSuggestions<T extends MatchableItem>(
       return [];
     })
     .sort((a, b) => a.distance - b.distance);
+}
+
+/* Wearable garments that Wada does not pair, but a harmony rule does. */
+export function getAlsoWorks<T extends MatchableItem>(
+  target: T,
+  items: T[],
+  palette: PaletteColorWithCombinations[],
+  suggestions: Suggestion<T>[],
+): AlsoWorks<T>[] {
+  const targetColor = findMainColor(target, palette);
+
+  if (!targetColor) return [];
+
+  const suggested = new Set(suggestions.map(({ item }) => item.id));
+
+  return items.flatMap((item): AlsoWorks<T>[] => {
+    if (
+      suggested.has(item.id) ||
+      !compatibleCategories[target.category].includes(item.category)
+    ) {
+      return [];
+    }
+
+    const itemColor = findMainColor(item, palette);
+    const harmony = itemColor && findHarmony(targetColor, itemColor);
+
+    return harmony ? [{ item, harmony }] : [];
+  });
 }

@@ -44,19 +44,20 @@ Available today:
 - Optional name for each garment
 - Palettes for the selected color
 - Matches between saved garments
+- A second level of matches ("Also works"): neutrals, same family, neighboring colors, soft contrast
 - Sign-in only; there is no public sign-up
 
 Terminology:
 - Categories: top, bottom, dress, outerwear, shoes
 - Dictionary: 159 colors and 348 combinations; color names are in English
-- A match is either in a Wada palette or close to one
+- A match is in a Wada palette, close to one, or paired by a color rule
 
 Current limits:
 - One color per garment
 - Neutrals are poorly served (White has a single combination)
 - Matches appear only for saved garments
 
-Possible future work, not committed: seasonal color analysis, harmonies beyond Wada, category recognition, several colors per garment, outfits, "does it go with me?", neutrals, filters, weather, history.
+Possible future work, not committed: seasonal color analysis, category recognition, several colors per garment, outfits, "does it go with me?", neutrals, filters, weather, history.
 
 Language: the interface is in English. Italian is planned for later, so layouts and copy must allow for it. Wada color names stay in English.
 
@@ -75,7 +76,7 @@ The name ChromaDress is the only fixed element. Everything else about the identi
 1. **Getting dressed comes first.** When needs conflict, favor the shortest path from a garment to its matches.
 2. **No color knowledge required.** Use plain words. Wada is a source to discover, not a prerequisite.
 3. **The user has the last word on color.** Detection is a proposal that can be corrected.
-4. **Suggest only what can be explained.** Every match traces back to a Wada combination, exact or close.
+4. **Suggest only what can be explained.** Every match says why: a Wada combination, exact or close, or a named color rule. Wada comes first.
 
 ## Accessibility & Inclusion
 
