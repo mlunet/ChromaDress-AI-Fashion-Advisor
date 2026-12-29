@@ -1,8 +1,9 @@
-import type {
-  AlsoWorks,
-  Category,
-  MatchableItem,
-  Suggestion,
+import {
+  type AlsoWorks,
+  type Category,
+  compatibleCategories,
+  type MatchableItem,
+  type Suggestion,
 } from "@/features/wardrobe/suggestions";
 import type { PaletteColorWithCombinations } from "@/lib/color/combinations";
 import {
@@ -10,6 +11,7 @@ import {
   type Harmony,
   harmonyLabel,
 } from "@/lib/color/harmonies";
+import type { ColorIdea } from "@/lib/color/ideas";
 import { itemCategoryEnum } from "@/lib/db/schema";
 
 export type PaletteBlock = {
@@ -41,6 +43,15 @@ export type AlsoWorksView = MatchView & {
   reason: string;
 };
 
+export type ColorIdeaView = {
+  name: string;
+  hex: string;
+  reason: string;
+  combination: CombinationView;
+  /* What to add to the wardrobe to see this pairing with a real photo. */
+  hint: string;
+};
+
 export type ItemView = {
   id: string;
   category: Category;
@@ -49,6 +60,7 @@ export type ItemView = {
   combination: CombinationView;
   matches: MatchView[];
   alsoWorks: AlsoWorksView[];
+  ideas: ColorIdeaView[];
 };
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -58,6 +70,23 @@ const CATEGORY_LABELS: Record<Category, string> = {
   outerwear: "outerwear",
   shoes: "shoes",
 };
+
+/* How each category reads inside a list of garments to look for. */
+const WANTED_LABELS: Record<Category, string> = {
+  top: "a top",
+  bottom: "bottoms",
+  dress: "a dress",
+  outerwear: "outerwear",
+  shoes: "shoes",
+};
+
+function buildHint(category: Category, colorName: string): string {
+  const wanted = new Intl.ListFormat("en-GB", { type: "disjunction" }).format(
+    compatibleCategories[category].map((other) => WANTED_LABELS[other]),
+  );
+
+  return `Add ${wanted} in ${colorName} to see the pairing under Also works.`;
+}
 
 function getMainColorName(item: MatchableItem): string | undefined {
   return item.colors.find((color) => color.position === 0)?.colorName;
@@ -144,6 +173,7 @@ export function buildItemView(
   suggestions: Suggestion<NamedItem>[],
   palette: PaletteColorWithCombinations[],
   alsoWorks: AlsoWorks<NamedItem>[] = [],
+  ideas: ColorIdea[] = [],
 ): ItemView | null {
   const itemColorName = getMainColorName(item);
 
@@ -227,5 +257,12 @@ export function buildItemView(
     combination,
     matches,
     alsoWorks: alsoWorksViews,
+    ideas: ideas.map(({ color, harmony }) => ({
+      name: color.name,
+      hex: color.hex,
+      reason: harmonyLabel(harmony, color),
+      combination: buildHarmonyView(harmony, itemColor, color),
+      hint: buildHint(item.category, color.name),
+    })),
   };
 }

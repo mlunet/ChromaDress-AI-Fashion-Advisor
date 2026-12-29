@@ -76,6 +76,7 @@ The garment screen, top to bottom:
 3. Palette bar, 64px, one block per color of the combination (2 to 4). The blocks of the shown garments are wider. With nothing selected it shows the combination of the first match, or, with no matches, the first combination of the garment's color.
 4. One line explaining the combination.
 5. "Goes well with" (Wada) and "Also works" (color rules), each in two columns ordered by category: thumbnail, category and color name, plus the rule name under "Also works". An empty section is not shown.
+6. "Colors to try": compact rows in two columns (color dot, name, rule name). Tapping one opens a sheet with the garment photo beside the plain color, the palette bar, the reason, and what to add to the wardrobe. No filled button.
 6. Tab bar with "Wardrobe" and "New garment", each an icon above a 12px label, under a hairline. The current section has a surface-colored pill behind its icon.
 
 Tapping a match selects it and scrolls back to the photos; tapping it again clears the selection. Tapping the matched photo in the hero opens that garment's own screen.
