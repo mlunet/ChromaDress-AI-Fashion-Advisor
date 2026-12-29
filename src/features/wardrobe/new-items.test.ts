@@ -39,7 +39,24 @@ describe("parseNewItem", () => {
       },
     ],
     ["missing file", { image: "" }],
+    ["name too long", { name: "x".repeat(41) }],
   ])("rejects %s", (_, overrides) => {
     expect(parseNewItem(buildForm(overrides)).success).toBe(false);
+  });
+
+  it.each([
+    ["trims the name", "  Work trousers  ", "Work trousers"],
+    ["turns an empty name into null", "", null],
+    ["turns a blank name into null", "   ", null],
+    ["accepts 40 characters", "x".repeat(40), "x".repeat(40)],
+  ])("%s", (_, name, expected) => {
+    const result = parseNewItem(buildForm({ name }));
+
+    expect(result.success).toBe(true);
+    expect(result.data?.name).toBe(expected);
+  });
+
+  it("sets a missing name to null", () => {
+    expect(parseNewItem(buildForm()).data?.name).toBeNull();
   });
 });
