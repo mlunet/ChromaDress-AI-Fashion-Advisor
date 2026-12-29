@@ -1,6 +1,7 @@
 import type { WadaColor } from "@/features/analysis/analyze-pixels";
 import { ColorPicker } from "@/features/analysis/color-picker";
 import { PaletteBar } from "@/features/wardrobe/palette-bar";
+import { SelectedPalette } from "@/features/wardrobe/selected-palette";
 import colors from "@/lib/color/colors.json";
 import { getPalettes } from "@/lib/color/combinations";
 
@@ -12,7 +13,7 @@ type Props = {
 
 /* Palettes of the selected color, with the color picker after the first one. */
 export function AnalysisResult({ dominantHex, selected, onSelect }: Props) {
-  const [first, ...others] = getPalettes(selected, colors).map((palette) => ({
+  const [, ...others] = getPalettes(selected, colors).map((palette) => ({
     id: palette.id,
     blocks: palette.colors.map(({ name, hex }) => ({
       name,
@@ -23,17 +24,7 @@ export function AnalysisResult({ dominantHex, selected, onSelect }: Props) {
 
   return (
     <div className="space-y-3 pb-4">
-      {first && (
-        <>
-          <PaletteBar blocks={first.blocks} />
-          <p aria-live="polite" className="text-sm text-muted">
-            Wada combination {first.id}
-            {others.length > 0 &&
-              `, one of ${others.length + 1} with ${selected.name}`}
-            .
-          </p>
-        </>
-      )}
+      <SelectedPalette selected={selected} />
 
       <ColorPicker
         dominantHex={dominantHex}

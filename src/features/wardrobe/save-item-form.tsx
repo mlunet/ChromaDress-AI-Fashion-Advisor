@@ -1,15 +1,16 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState } from "react";
 import { ScreenFooter } from "@/features/analysis/screen-parts";
 import { saveItem } from "@/features/wardrobe/actions";
+import { NameField } from "@/features/wardrobe/name-field";
 import type { itemCategoryEnum } from "@/lib/db/schema";
 import { resizeImage } from "@/lib/image/resize";
 
 type Category = (typeof itemCategoryEnum.enumValues)[number];
 type SaveState = Awaited<ReturnType<typeof saveItem>> | null;
 
-const CATEGORY_LABELS: Record<Category, string> = {
+export const CATEGORY_LABELS: Record<Category, string> = {
   top: "Top",
   bottom: "Bottom",
   dress: "Dress",
@@ -40,8 +41,6 @@ export function SaveItemForm({
   onLockChange,
   onSaved,
 }: Props) {
-  const nameId = useId();
-  const hintId = useId();
   async function save(
     _previous: SaveState,
     formData: FormData,
@@ -96,33 +95,8 @@ export function SaveItemForm({
         ))}
       </fieldset>
 
-      <div className="flex flex-col gap-1.5 pb-4">
-        <label htmlFor={nameId} className="text-[1.1875rem] font-extrabold">
-          Name
-        </label>
-        <p id={hintId} className="text-[0.8125rem] text-muted">
-          Optional. Shown as the title.
-        </p>
-        <input
-          id={nameId}
-          name="name"
-          type="text"
-          maxLength={40}
-          autoComplete="off"
-          enterKeyHint="done"
-          placeholder="e.g. Work trousers"
-          aria-describedby={hintId}
-          defaultValue={name}
-          onChange={(event) => onNameChange(event.target.value)}
-          onKeyDown={(event) => {
-            // "Done" on the phone keyboard closes it instead of saving.
-            if (event.key === "Enter") {
-              event.preventDefault();
-              event.currentTarget.blur();
-            }
-          }}
-          className="field"
-        />
+      <div className="pb-4">
+        <NameField value={name} onChange={onNameChange} />
       </div>
 
       <ScreenFooter>
