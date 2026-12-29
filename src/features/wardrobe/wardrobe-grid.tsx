@@ -46,6 +46,7 @@ export async function WardrobeGrid() {
 
     return {
       id: item.id,
+      name: item.name,
       category: item.category,
       colorName: mainColor?.wadaName ?? "",
       hex: mainColor ? HEX_BY_NAME.get(mainColor.wadaName) : undefined,

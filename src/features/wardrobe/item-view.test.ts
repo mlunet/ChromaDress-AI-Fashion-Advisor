@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildItemView } from "@/features/wardrobe/item-view";
-import type {
-  MatchableItem,
-  Suggestion,
-} from "@/features/wardrobe/suggestions";
+import { buildItemView, type NamedItem } from "@/features/wardrobe/item-view";
+import type { Suggestion } from "@/features/wardrobe/suggestions";
 
 const palette = [
   { name: "pink", hex: "#f9c1ce", combinations: [1, 2] },
@@ -14,18 +11,19 @@ const palette = [
 
 function item(
   id: string,
-  category: MatchableItem["category"],
+  category: NamedItem["category"],
   wadaName: string,
-): MatchableItem {
-  return { id, category, colors: [{ position: 0, wadaName }] };
+  name: string | null = null,
+): NamedItem {
+  return { id, category, name, colors: [{ position: 0, wadaName }] };
 }
 
 function suggestion(
-  match: MatchableItem,
+  match: NamedItem,
   palettePair: [string, string],
   combinationId: number,
   distance = 0,
-): Suggestion<MatchableItem> {
+): Suggestion<NamedItem> {
   return { item: match, palettePair, combinationId, distance };
 }
 
@@ -47,6 +45,7 @@ describe("buildItemView", () => {
       id: "top",
       category: "top",
       title: "pink top",
+      subtitle: null,
       combination: {
         id: 1,
         explanation: "Wada combination 1",
@@ -66,6 +65,7 @@ describe("buildItemView", () => {
     expect(buildItemView(pinkTop, [found], palette)?.matches).toEqual([
       {
         id: "bottom",
+        name: null,
         category: "bottom",
         colorName: "near blue",
         combination: {
@@ -126,5 +126,22 @@ describe("buildItemView", () => {
         { ...blue, shown: true },
       ],
     });
+  });
+
+  it("uses the name as title, with color and category below", () => {
+    const named = item("b", "bottom", "blue", "Work trousers");
+    const view = buildItemView(named, [], palette);
+
+    expect(view?.title).toBe("Work trousers");
+    expect(view?.subtitle).toBe("blue bottoms");
+  });
+
+  it("carries the name of each match", () => {
+    const jeans = item("b", "bottom", "blue", "Jeans");
+    const found = suggestion(jeans, ["pink", "blue"], 1);
+
+    expect(buildItemView(pinkTop, [found], palette)?.matches[0].name).toBe(
+      "Jeans",
+    );
   });
 });
