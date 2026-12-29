@@ -62,9 +62,9 @@ export function StepBar({ step }: { step: 1 | 2 }) {
       aria-label={`Step ${step} of 2`}
       className="flex items-center gap-1.5 pb-3"
     >
-      <span className="h-1 flex-1 rounded-full bg-foreground" />
+      <span className="h-1 flex-1 rounded-full bg-accent" />
       <span
-        className={`h-1 flex-1 rounded-full ${step === 2 ? "bg-foreground" : "bg-surface"}`}
+        className={`h-1 flex-1 rounded-full ${step === 2 ? "bg-accent" : "bg-surface"}`}
       />
       <span className="ml-1.5 text-xs text-muted">{step} of 2</span>
     </div>

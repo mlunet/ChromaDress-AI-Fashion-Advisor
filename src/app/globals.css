@@ -2,20 +2,24 @@
 
 :root {
   color-scheme: light dark;
-  --background: #ffffff;
-  --surface: #f0f0f0;
-  --foreground: #111111;
-  --muted: #595959;
+  --background: #f3efe1;
+  --surface: #e6e0ca;
+  --foreground: #112f2c;
+  --muted: #4d5f55;
+  --accent: #004f46;
+  --on-accent: #f6f1de;
   --danger: #b3261e;
   --bottom-bar-height: 4.3125rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #181818;
-    --surface: #2a2a2a;
-    --foreground: #f4f4f4;
-    --muted: #b0b0b0;
+    --background: #0b1d1b;
+    --surface: #16302c;
+    --foreground: #f0e9d3;
+    --muted: #a3b6a9;
+    --accent: #e9c27b;
+    --on-accent: #0b1d1b;
     --danger: #ff8a80;
   }
 }
@@ -65,6 +69,8 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-danger: var(--danger);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-libre-franklin);
   --font-sans: var(--font-libre-franklin);
 }
@@ -93,7 +99,7 @@ body {
 }
 
 @utility button-primary {
-  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-foreground px-6 text-[0.9375rem] font-extrabold text-background;
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-accent px-6 text-[0.9375rem] font-extrabold text-on-accent;
   @apply disabled:cursor-default disabled:opacity-50 has-disabled:cursor-default has-disabled:opacity-50;
   @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground;
 }
