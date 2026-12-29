@@ -1,7 +1,7 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { RedirectType, redirect } from "next/navigation";
 import { z } from "zod";
@@ -98,6 +98,44 @@ export async function deleteItem(itemId: string) {
 
   revalidatePath("/wardrobe");
   redirect("/wardrobe", RedirectType.replace);
+}
+
+const itemIdsSchema = z.array(z.uuid()).min(1).max(200);
+
+export async function deleteItems(itemIds: string[]) {
+  const user = await requireUser();
+  const parsed = itemIdsSchema.safeParse(itemIds);
+
+  if (!parsed.success) {
+    return { success: false, error: "Invalid selection" } as const;
+  }
+
+  let deleted: { imageKey: string }[];
+
+  try {
+    // One statement: the rows go all together, and only the user's own.
+    deleted = await db
+      .delete(items)
+      .where(and(inArray(items.id, parsed.data), eq(items.userId, user.id)))
+      .returning({ imageKey: items.imageKey });
+  } catch (error) {
+    console.error("Failed to delete items", error);
+    return { success: false, error: "Unable to delete garments" } as const;
+  }
+
+  // The garments are already gone: a leftover image is only logged.
+  const cleanups = await Promise.allSettled(
+    deleted.map(({ imageKey }) => deleteImage(imageKey)),
+  );
+
+  for (const cleanup of cleanups) {
+    if (cleanup.status === "rejected") {
+      console.error("Failed to delete orphan image", cleanup.reason);
+    }
+  }
+
+  revalidatePath("/wardrobe");
+  return { success: true } as const;
 }
 
 export async function updateItem(itemId: string, formData: FormData) {

@@ -7,22 +7,22 @@ import { WardrobeSkeleton } from "@/features/wardrobe/wardrobe-skeleton";
 export default function WardrobePage() {
   return (
     <SectionTransition>
-      <main className="space-y-3 p-4">
-        <header className="flex items-center justify-between">
-          <h1 className="text-[1.1875rem] font-extrabold">Wardrobe</h1>
-          <Suspense
-            fallback={
-              <div
-                aria-hidden="true"
-                className="size-11 rounded-full bg-surface"
-              />
-            }
-          >
-            <UserMenu />
-          </Suspense>
-        </header>
+      <main className="p-4">
         <Suspense fallback={<WardrobeSkeleton />}>
-          <WardrobeGrid />
+          <WardrobeGrid
+            account={
+              <Suspense
+                fallback={
+                  <div
+                    aria-hidden="true"
+                    className="size-11 rounded-full bg-surface"
+                  />
+                }
+              >
+                <UserMenu />
+              </Suspense>
+            }
+          />
         </Suspense>
       </main>
     </SectionTransition>

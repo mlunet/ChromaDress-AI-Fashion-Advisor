@@ -1,6 +1,13 @@
+import { WardrobeHeader } from "@/features/wardrobe/wardrobe-header";
+
 export function WardrobeSkeleton() {
   return (
-    <>
+    <div className="space-y-3">
+      <WardrobeHeader
+        end={
+          <div aria-hidden="true" className="size-11 rounded-full bg-surface" />
+        }
+      />
       <output className="sr-only">Loading your wardrobe</output>
       <div aria-hidden="true" className="space-y-3">
         <div className="flex gap-1 py-1">
@@ -32,6 +39,6 @@ export function WardrobeSkeleton() {
           ))}
         </ul>
       </div>
-    </>
+    </div>
   );
 }
