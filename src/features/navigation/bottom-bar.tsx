@@ -46,7 +46,7 @@ export function BottomBarLinks({ active }: { active: Section | null }) {
             >
               <span
                 className={`flex h-8 w-16 items-center justify-center rounded-full ${
-                  isActive ? "bg-surface" : ""
+                  isActive ? "bg-surface text-accent" : ""
                 }`}
               >
                 <svg

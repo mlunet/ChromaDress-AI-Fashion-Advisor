@@ -11,7 +11,7 @@ description: Your garment first, Wada's colors beside it.
 
 **Creative North Star: "The magazine page"**
 
-The photo of the garment is the picture on the page and Wada's combination sits under it, like the color key of a fashion spread. The interface around them is neutral and quiet: the only color on screen comes from the user's photos and from Wada.
+The photo of the garment is the picture on the page and Wada's combination sits under it, like the color key of a fashion spread. The interface around them is quiet: ecru and deep emerald, with one accent. The other colors on screen come from the user's photos and from Wada.
 
 It is used in a bedroom, under daylight or artificial light, usually on a phone, while getting dressed. It must answer "what goes with this?" at a glance and explain the answer in plain words.
 
@@ -20,21 +20,24 @@ Motion is small and tells the user what changed: the matched garment arrives bes
 **Key Characteristics:**
 - Garment first, then palette, then matches
 - Rounded shapes everywhere
-- Colorless interface, light and dark following the system setting
+- Quiet emerald and sand interface, light and dark following the system setting
 - Designed for real photos, backgrounds included
 
 ## Colors
 
-A neutral interface that lets garment photos and Wada colors carry all the color.
+Emerald and sand: a quiet interface that leaves room for garment photos and Wada colors.
 
-### Neutral
+### Interface
 
-| Role | Light | Dark |
-|---|---|---|
-| Background | `#ffffff` | `#181818` |
-| Surface (cards, secondary buttons) | `#f0f0f0` | `#2a2a2a` |
-| Text and primary fill | `#111111` | `#f4f4f4` |
-| Secondary text | `#595959` | `#b0b0b0` |
+| Role | Token | Light | Dark |
+|---|---|---|---|
+| Background | `background` | `#f3efe1` | `#0b1d1b` |
+| Surface (cards, secondary buttons) | `surface` | `#e6e0ca` | `#16302c` |
+| Text | `foreground` | `#112f2c` | `#f0e9d3` |
+| Secondary text | `muted` | `#4d5f55` | `#a3b6a9` |
+| Primary fill | `accent` | `#004f46` | `#e9c27b` |
+| Text on primary fill | `on-accent` | `#f6f1de` | `#0b1d1b` |
+| Delete confirmation | `danger` | `#b3261e` | `#ff8a80` |
 
 ### Content colors
 
@@ -42,7 +45,7 @@ Wada colors come from `src/lib/color/colors.json` and are never redefined as int
 
 ### Named Rules
 
-**The Colorless Chrome Rule.** No accent color. Buttons, rings, icons and messages use the neutrals only. Exception: the button that confirms a deletion uses danger (#b3261e light, #ff8a80 dark).
+**The One Accent Rule.** Accent is only for the filled button, the step bar and the active tab icon. Everything else uses background, surface, foreground and muted. Exception: the button that confirms a deletion uses danger.
 
 **The Reference Swatch Rule.** A Wada color is shown beside a photo, never behind it or over it. The photo's real color will differ, and the two must not be forced to match.
 
