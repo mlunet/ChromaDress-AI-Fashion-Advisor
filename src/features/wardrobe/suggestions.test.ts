@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   getAlsoWorks,
   getSuggestions,
+  getWardrobeIdeas,
   type MatchableItem,
 } from "@/features/wardrobe/suggestions";
+import { COLORS } from "@/lib/color/palette";
 
 const palette = [
   { name: "pink", hex: "#f9c1ce", combinations: [1] },
@@ -143,5 +145,47 @@ describe("getAlsoWorks", () => {
     const ecruTop = item("other", "top", "Ecru");
 
     expect(getAlsoWorks(pinkTop, [pinkTop, ecruTop], colors, [])).toEqual([]);
+  });
+});
+
+describe("getWardrobeIdeas", () => {
+  const own = item("own", "top", "Dusky Green");
+
+  it("finds colors that show up under Also works once bought", () => {
+    for (const color of COLORS) {
+      const garment = item("own", "top", color.name);
+
+      for (const idea of getWardrobeIdeas(garment, [garment], COLORS)) {
+        const bought = item("new", "bottom", idea.color.name);
+        const wardrobe = [garment, bought];
+        const suggestions = getSuggestions(garment, wardrobe, COLORS);
+
+        expect(suggestions).toEqual([]);
+        expect(
+          getAlsoWorks(garment, wardrobe, COLORS, suggestions),
+          `${color.name} + ${idea.color.name}`,
+        ).toEqual([{ item: bought, harmony: idea.harmony }]);
+      }
+    }
+  });
+
+  it("drops a color once a garment to wear with it has it", () => {
+    const [first] = getWardrobeIdeas(own, [own], COLORS);
+    const bought = item("new", "bottom", first.color.name);
+
+    expect(
+      getWardrobeIdeas(own, [own, bought], COLORS).map(
+        (idea) => idea.color.name,
+      ),
+    ).not.toContain(first.color.name);
+  });
+
+  it("keeps a color owned only in a category not worn with it", () => {
+    const [first] = getWardrobeIdeas(own, [own], COLORS);
+    const sameCategory = item("other", "top", first.color.name);
+
+    expect(getWardrobeIdeas(own, [own, sameCategory], COLORS)[0]).toEqual(
+      first,
+    );
   });
 });

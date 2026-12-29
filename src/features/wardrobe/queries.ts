@@ -1,7 +1,11 @@
 import "server-only";
 
 import { and, desc, eq } from "drizzle-orm";
-import { getAlsoWorks, getSuggestions } from "@/features/wardrobe/suggestions";
+import {
+  getAlsoWorks,
+  getSuggestions,
+  getWardrobeIdeas,
+} from "@/features/wardrobe/suggestions";
 import { requireUser } from "@/lib/auth/require-user";
 import { COLORS } from "@/lib/color/palette";
 import { db } from "@/lib/db";
@@ -41,10 +45,12 @@ export async function getItemWithSuggestions(itemId: string) {
   const suggestions = getSuggestions(item, wardrobe, COLORS);
 
   const alsoWorks = getAlsoWorks(item, wardrobe, COLORS, suggestions);
+  const ideas = getWardrobeIdeas(item, wardrobe, COLORS);
 
   return {
     item,
     suggestions,
     alsoWorks,
+    ideas,
   };
 }

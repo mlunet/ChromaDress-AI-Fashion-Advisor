@@ -45,7 +45,7 @@ export function isNeutral(color: PaletteColor): boolean {
   return NEUTRAL_NAMES.has(color.name);
 }
 
-function hueDifference(a: number, b: number): number {
+export function hueDifference(a: number, b: number): number {
   const difference = Math.abs(a - b) % 360;
 
   return difference > 180 ? 360 - difference : difference;

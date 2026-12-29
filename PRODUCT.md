@@ -45,6 +45,7 @@ Available today:
 - Palettes for the selected color
 - Matches between saved garments
 - A second level of matches ("Also works"): neutrals, same family, neighboring colors, soft contrast
+- "Colors to try": up to four colors that would work with a garment and are not in the wardrobe yet, to look for
 - Sign-in only; there is no public sign-up
 
 Terminology:

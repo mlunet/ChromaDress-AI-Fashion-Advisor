@@ -14,6 +14,7 @@ export async function ItemDetails({ itemId }: { itemId: string }) {
     data.suggestions,
     COLORS,
     data.alsoWorks,
+    data.ideas,
   );
 
   if (!view) notFound();

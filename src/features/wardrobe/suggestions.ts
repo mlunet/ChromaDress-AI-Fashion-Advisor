@@ -1,6 +1,8 @@
 import type { PaletteColorWithCombinations } from "@/lib/color/combinations";
 import { findHarmony, type Harmony } from "@/lib/color/harmonies";
+import { type ColorIdea, getColorIdeas } from "@/lib/color/ideas";
 import { findColorMatch } from "@/lib/color/match";
+import type { GarmentColor } from "@/lib/color/palette";
 import type { itemCategoryEnum } from "@/lib/db/schema";
 
 export type Category = (typeof itemCategoryEnum.enumValues)[number];
@@ -31,10 +33,10 @@ export type AlsoWorks<T> = {
   harmony: Harmony;
 };
 
-function findMainColor(
+function findMainColor<C extends PaletteColorWithCombinations>(
   item: MatchableItem,
-  palette: PaletteColorWithCombinations[],
-): PaletteColorWithCombinations | undefined {
+  palette: C[],
+): C | undefined {
   const name = item.colors.find((color) => color.position === 0)?.colorName;
 
   return palette.find((color) => color.name === name);
@@ -115,4 +117,25 @@ export function getAlsoWorks<T extends MatchableItem>(
 
     return harmony ? [{ item, harmony }] : [];
   });
+}
+
+/* Colors to look for: none of the garments to wear with this one has them. */
+export function getWardrobeIdeas(
+  target: MatchableItem,
+  items: MatchableItem[],
+  palette: GarmentColor[],
+): ColorIdea[] {
+  const targetColor = findMainColor(target, palette);
+
+  if (!targetColor) return [];
+
+  const owned = items.flatMap((item) => {
+    const color = compatibleCategories[target.category].includes(item.category)
+      ? findMainColor(item, palette)
+      : undefined;
+
+    return color ? [color.name] : [];
+  });
+
+  return getColorIdeas(targetColor, new Set(owned));
 }

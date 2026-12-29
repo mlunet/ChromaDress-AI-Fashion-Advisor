@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BackButton } from "@/features/wardrobe/back-button";
+import { ColorIdeas } from "@/features/wardrobe/color-ideas";
 import { ItemMenu } from "@/features/wardrobe/item-menu";
 import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import type { ItemView, MatchView } from "@/features/wardrobe/item-view";
@@ -189,6 +190,10 @@ export function ItemScreen({ view }: { view: ItemView }) {
             Add another garment
           </Link>
         </p>
+      )}
+
+      {view.ideas.length > 0 && (
+        <ColorIdeas itemId={view.id} title={view.title} ideas={view.ideas} />
       )}
     </div>
   );

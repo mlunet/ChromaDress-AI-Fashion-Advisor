@@ -55,6 +55,7 @@ describe("buildItemView", () => {
         ],
       },
       matches: [],
+      ideas: [],
       alsoWorks: [],
     });
   });
@@ -194,5 +195,41 @@ describe("buildItemView", () => {
       explanation: "Not one of Wada's colors: it is paired by color rules.",
       blocks: [{ name: "near blue", hex: "#2858c4", shown: true }],
     });
+  });
+
+  it("describes the colors to look for", () => {
+    const top = item("t", "top", "pink");
+    const color = {
+      name: "Mauve",
+      hex: "#a8798c",
+      swatch: 4,
+      combinations: [],
+    };
+
+    const view = buildItemView(
+      top,
+      [],
+      palette,
+      [],
+      [{ color, harmony: "contrast" }],
+    );
+
+    expect(view?.ideas).toEqual([
+      {
+        name: "Mauve",
+        hex: "#a8798c",
+        reason: "Soft contrast",
+        combination: {
+          id: null,
+          explanation:
+            "Soft contrast: nearly opposite colors, one of them muted.",
+          blocks: [
+            { name: "pink", hex: "#f9c1ce", shown: true },
+            { name: "Mauve", hex: "#a8798c", shown: true },
+          ],
+        },
+        hint: "Add bottoms, outerwear or shoes in Mauve to see the pairing under Also works.",
+      },
+    ]);
   });
 });
