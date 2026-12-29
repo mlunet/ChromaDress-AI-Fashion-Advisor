@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import { type MouseEvent, type ReactNode, useState } from "react";
 import { DeleteSelected } from "@/features/wardrobe/delete-selected";
 import {
   filterByCategory,
@@ -9,6 +9,7 @@ import {
 } from "@/features/wardrobe/filter";
 import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import {
+  addSelected,
   getSelectedItems,
   toggleSelected,
 } from "@/features/wardrobe/selection";
@@ -134,6 +135,20 @@ export function WardrobeItems({
   );
   const selecting = selection !== null;
 
+  /*
+   * Android sends "contextmenu" after a long press, so no timer is needed.
+   * iOS does not send it: there the "Select" button is the way in.
+   * A right click sends it too, and keeps the browser menu.
+   */
+  function handleLongPress(event: MouseEvent, id: string) {
+    const { pointerType } = event.nativeEvent as PointerEvent;
+
+    if (pointerType === "mouse") return;
+
+    event.preventDefault();
+    setSelection((current) => addSelected(current, id));
+  }
+
   return (
     <div
       className={`flex flex-col gap-3 ${selecting ? "-mb-4 min-h-[calc(100dvh-var(--bottom-bar-height)-1rem)]" : ""}`}
@@ -193,7 +208,8 @@ export function WardrobeItems({
                 type="button"
                 aria-pressed={selectedIds.includes(item.id)}
                 onClick={() => setSelection(toggleSelected(selection, item.id))}
-                className="block w-full cursor-pointer rounded-[0.875rem] text-left"
+                onContextMenu={(event) => handleLongPress(event, item.id)}
+                className="block w-full cursor-pointer rounded-[0.875rem] text-left select-none"
               >
                 <CardContent
                   item={item}
@@ -202,7 +218,11 @@ export function WardrobeItems({
                 />
               </button>
             ) : (
-              <Link href={`/wardrobe/${item.id}`} className="block">
+              <Link
+                href={`/wardrobe/${item.id}`}
+                onContextMenu={(event) => handleLongPress(event, item.id)}
+                className="block select-none"
+              >
                 <CardContent item={item} eager={index < 4} />
               </Link>
             )}
