@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useRef } from "react";
-import type { WadaColor } from "@/features/analysis/analyze-pixels";
-import colors from "@/lib/color/colors.json";
 import { findNearestColors } from "@/lib/color/nearest";
+import type { GarmentColor } from "@/lib/color/palette";
+import { COLORS } from "@/lib/color/palette";
 
 const FAMILIES = [
   "Pinks and reds",
@@ -14,7 +14,7 @@ const FAMILIES = [
   "Neutrals",
 ].map((label, swatch) => ({
   label,
-  colors: colors.filter((color) => color.swatch === swatch),
+  colors: COLORS.filter((color) => color.swatch === swatch),
 }));
 
 const OPTION =
@@ -24,15 +24,15 @@ const DOT =
 
 type Props = {
   dominantHex: string;
-  selected: WadaColor;
-  onSelect: (color: WadaColor) => void;
+  selected: GarmentColor;
+  onSelect: (color: GarmentColor) => void;
 };
 
 export function ColorPicker({ dominantHex, selected, onSelect }: Props) {
   const name = useId();
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const nearest = findNearestColors(dominantHex, colors, 8);
+  const nearest = findNearestColors(dominantHex, COLORS, 8);
 
   // A color picked from the full list must also show up in the row.
   const options = nearest.some((color) => color.name === selected.name)

@@ -4,9 +4,9 @@ import {
   type WardrobeCard,
   WardrobeItems,
 } from "@/features/wardrobe/wardrobe-items";
-import colors from "@/lib/color/colors.json";
+import { COLORS } from "@/lib/color/palette";
 
-const HEX_BY_NAME = new Map(colors.map((color) => [color.name, color.hex]));
+const HEX_BY_NAME = new Map(COLORS.map((color) => [color.name, color.hex]));
 
 export async function WardrobeGrid() {
   const items = await getItems();
@@ -48,8 +48,8 @@ export async function WardrobeGrid() {
       id: item.id,
       name: item.name,
       category: item.category,
-      colorName: mainColor?.wadaName ?? "",
-      hex: mainColor ? HEX_BY_NAME.get(mainColor.wadaName) : undefined,
+      colorName: mainColor?.colorName ?? "",
+      hex: mainColor ? HEX_BY_NAME.get(mainColor.colorName) : undefined,
     };
   });
 

@@ -39,7 +39,7 @@ Suggestions come from the user's own garments, matched through the color combina
 
 Available today:
 - Photo analysis in the browser, with background removal
-- Detected color mapped to a Wada color, which the user can change before or after saving
+- Detected color mapped to the closest named color (Wada plus 40 clothing colors), which the user can change before or after saving
 - Private wardrobe: save, browse, edit, delete
 - Optional name for each garment
 - Palettes for the selected color
@@ -50,6 +50,7 @@ Available today:
 Terminology:
 - Categories: top, bottom, dress, outerwear, shoes
 - Dictionary: 159 colors and 348 combinations; color names are in English
+- 40 added clothing colors fill the gaps; they have no Wada combination and are paired only by color rules
 - A match is in a Wada palette, close to one, or paired by a color rule
 
 Current limits:
@@ -59,7 +60,7 @@ Current limits:
 
 Possible future work, not committed: seasonal color analysis, category recognition, several colors per garment, outfits, "does it go with me?", neutrals, filters, weather, history.
 
-Language: the interface is in English. Italian is planned for later, so layouts and copy must allow for it. Wada color names stay in English.
+Language: the interface is in English. Italian is planned for later, so layouts and copy must allow for it. Color names stay in English.
 
 ## Brand Commitments
 

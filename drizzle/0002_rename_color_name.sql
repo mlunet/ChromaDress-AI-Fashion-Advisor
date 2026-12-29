@@ -1,0 +1,1 @@
+ALTER TABLE "item_colors" RENAME COLUMN "wada_name" TO "color_name";

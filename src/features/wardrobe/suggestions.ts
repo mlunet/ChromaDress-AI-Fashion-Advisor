@@ -8,7 +8,7 @@ export type Category = (typeof itemCategoryEnum.enumValues)[number];
 export type MatchableItem = {
   id: string;
   category: Category;
-  colors: { position: number; wadaName: string }[];
+  colors: { position: number; colorName: string }[];
 };
 
 export type Suggestion<T> = {
@@ -35,7 +35,7 @@ function findMainColor(
   item: MatchableItem,
   palette: PaletteColorWithCombinations[],
 ): PaletteColorWithCombinations | undefined {
-  const name = item.colors.find((color) => color.position === 0)?.wadaName;
+  const name = item.colors.find((color) => color.position === 0)?.colorName;
 
   return palette.find((color) => color.name === name);
 }

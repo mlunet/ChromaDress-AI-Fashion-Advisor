@@ -21,7 +21,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 type Props = {
   file: File;
   detectedHex: string;
-  wadaName: string;
+  colorName: string;
   category: string | null;
   onCategoryChange: (category: string | null) => void;
   name: string;
@@ -33,7 +33,7 @@ type Props = {
 export function SaveItemForm({
   file,
   detectedHex,
-  wadaName,
+  colorName,
   category,
   onCategoryChange,
   name,
@@ -48,7 +48,7 @@ export function SaveItemForm({
     try {
       formData.set("image", await resizeImage(file));
       formData.set("detectedHex", detectedHex);
-      formData.set("wadaName", wadaName);
+      formData.set("colorName", colorName);
 
       const result = await saveItem(formData);
 

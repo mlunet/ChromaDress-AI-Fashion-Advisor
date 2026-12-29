@@ -2,7 +2,6 @@
 
 import { unstable_rethrow, useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import type { WadaColor } from "@/features/analysis/analyze-pixels";
 import { ColorPicker } from "@/features/analysis/color-picker";
 import {
   HeaderButton,
@@ -15,8 +14,9 @@ import { ItemPhoto } from "@/features/wardrobe/item-photo";
 import { NameField } from "@/features/wardrobe/name-field";
 import { CATEGORY_LABELS } from "@/features/wardrobe/save-item-form";
 import { SelectedPalette } from "@/features/wardrobe/selected-palette";
+import type { GarmentColor } from "@/lib/color/palette";
 
-type Props = { view: EditView<WadaColor> };
+type Props = { view: EditView<GarmentColor> };
 
 export function EditScreen({ view }: Props) {
   const { bfcacheId } = useRouter();
@@ -42,7 +42,7 @@ function EditForm({ view }: Props) {
         const formData = new FormData();
         formData.set("name", name);
         formData.set("category", category);
-        formData.set("wadaName", color.name);
+        formData.set("colorName", color.name);
 
         const result = await updateItem(view.id, formData);
 

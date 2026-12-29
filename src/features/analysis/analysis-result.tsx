@@ -1,19 +1,19 @@
-import type { WadaColor } from "@/features/analysis/analyze-pixels";
 import { ColorPicker } from "@/features/analysis/color-picker";
 import { PaletteBar } from "@/features/wardrobe/palette-bar";
 import { SelectedPalette } from "@/features/wardrobe/selected-palette";
-import colors from "@/lib/color/colors.json";
 import { getPalettes } from "@/lib/color/combinations";
+import type { GarmentColor } from "@/lib/color/palette";
+import { COLORS } from "@/lib/color/palette";
 
 type Props = {
   dominantHex: string;
-  selected: WadaColor;
-  onSelect: (color: WadaColor) => void;
+  selected: GarmentColor;
+  onSelect: (color: GarmentColor) => void;
 };
 
 /* Palettes of the selected color, with the color picker after the first one. */
 export function AnalysisResult({ dominantHex, selected, onSelect }: Props) {
-  const [, ...others] = getPalettes(selected, colors).map((palette) => ({
+  const [, ...others] = getPalettes(selected, COLORS).map((palette) => ({
     id: palette.id,
     blocks: palette.colors.map(({ name, hex }) => ({
       name,

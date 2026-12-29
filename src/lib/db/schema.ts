@@ -46,7 +46,7 @@ export const itemColors = pgTable(
       }),
     position: integer("position").notNull(),
     detectedHex: text("detected_hex").notNull(),
-    wadaName: text("wada_name").notNull(),
+    colorName: text("color_name").notNull(),
   },
   (table) => [
     unique("item_colors_item_id_position_unique").on(
